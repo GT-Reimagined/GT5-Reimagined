@@ -176,6 +176,7 @@ public class GT5RBlocks {
     public static final BlockCasing TUNGSTENSTEEL_GEARBOX_CASING = new BlockCasing(GT5Reimagined.ID, "tungstensteel_gearbox_casing");
     public static final BlockCasing BRONZE_PIPE_CASING = new BlockCasing(GT5Reimagined.ID, "bronze_pipe_casing");
     public static final BlockCasing STEEL_PIPE_CASING = new BlockCasing(GT5Reimagined.ID, "steel_pipe_casing");
+    public static final BlockCasing STAINLESS_STEEL_PIPE_CASING = new BlockCasing(GT5Reimagined.ID, "stainless_steel_pipe_casing");
     public static final BlockCasing TITANIUM_PIPE_CASING = new BlockCasing(GT5Reimagined.ID, "titanium_pipe_casing");
     public static final BlockCasing TUNGSTENSTEEL_PIPE_CASING = new BlockCasing(GT5Reimagined.ID, "tungstensteel_pipe_casing");
     public static final BlockCasing PTFE_PIPE_CASING = new BlockCasing(GT5Reimagined.ID, "ptfe_pipe_casing");

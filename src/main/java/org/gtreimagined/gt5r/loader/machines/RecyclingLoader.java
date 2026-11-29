@@ -241,6 +241,7 @@ public class RecyclingLoader {
         addRecyclingRecipe(GT5RBlocks.TUNGSTENSTEEL_GEARBOX_CASING, of(TungstenSteel, 14f));
         addRecyclingRecipe(GT5RBlocks.BRONZE_PIPE_CASING, of(Bronze, 18f));
         addRecyclingRecipe(GT5RBlocks.STEEL_PIPE_CASING, of(Steel, 18f));
+        addRecyclingRecipe(GT5RBlocks.STAINLESS_STEEL_PIPE_CASING, of(StainlessSteel, 18f));
         addRecyclingRecipe(GT5RBlocks.TITANIUM_PIPE_CASING, of(Titanium, 18f));
         addRecyclingRecipe(GT5RBlocks.TUNGSTENSTEEL_PIPE_CASING, of(TungstenSteel, 18f));
         addRecyclingRecipe(GT5RBlocks.STEEL_TURBINE_CASING, of(Steel, 9f));

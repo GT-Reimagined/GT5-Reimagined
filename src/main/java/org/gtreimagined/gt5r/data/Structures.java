@@ -150,7 +150,7 @@ public class Structures {
                 .of("H~H", "HHH", "HHH").of("CCC", "CPC", "CCC").of(1).of(1).of(1).of(1).of("OOO", "OOO", "OOO").build()
                 .at('H', GT5RBlocks.STAINLESS_STEEL_CASING, INPUT_HATCH, ENERGY_HATCH)
                 .atElement('C', ofChain(StructureUtility.<BlockEntityDesulfurizer>ofBlock(GT5RBlocks.STAINLESS_STEEL_CASING)))
-                .at('P', GT5RBlocks.STEEL_PIPE_CASING)
+                .at('P', GT5RBlocks.STAINLESS_STEEL_PIPE_CASING)
                 .at('O', GT5RBlocks.STAINLESS_STEEL_CASING, OUTPUT_HATCH, ENERGY_HATCH)
                 .build()
         );

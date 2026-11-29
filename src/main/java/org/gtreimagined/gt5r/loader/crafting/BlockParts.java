@@ -85,6 +85,7 @@ public class BlockParts {
 
         addPipeCasing(output, provider, Bronze, GT5RBlocks.FLUID_PIPE_BRONZE, GT5RBlocks.BRONZE_PIPE_CASING);
         addPipeCasing(output, provider, Steel, GT5RBlocks.FLUID_PIPE_STEEL, GT5RBlocks.STEEL_PIPE_CASING);
+        addPipeCasing(output, provider, StainlessSteel, GT5RBlocks.FLUID_PIPE_STAINLESS_STEEL, GT5RBlocks.STAINLESS_STEEL_PIPE_CASING);
         addPipeCasing(output, provider, Titanium, GT5RBlocks.FLUID_PIPE_TITANIUM, GT5RBlocks.TITANIUM_PIPE_CASING);
         addPipeCasing(output, provider, TungstenSteel, GT5RBlocks.FLUID_PIPE_TUNGSTEN_STEEL, GT5RBlocks.TUNGSTENSTEEL_PIPE_CASING);
 
