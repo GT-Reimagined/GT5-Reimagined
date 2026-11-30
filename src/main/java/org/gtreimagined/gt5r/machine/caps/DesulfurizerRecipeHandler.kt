@@ -1,13 +1,63 @@
 package org.gtreimagined.gt5r.machine.caps
 
 import net.minecraft.nbt.CompoundTag
+import net.minecraft.world.item.ItemStack
 import org.gtreimagined.gt5r.blockentity.multi.BlockEntityDesulfurizer
 import org.gtreimagined.gtlib.capability.machine.MachineRecipeHandler
+import org.gtreimagined.gtlib.capability.machine.MultiMachineFluidHandler
 import org.gtreimagined.gtlib.machine.event.IMachineEvent
+import org.gtreimagined.gtlib.machine.event.MachineEvent
 import org.gtreimagined.gtlib.recipe.IRecipe
+import org.gtreimagined.gtlib.recipe.map.IRecipeMap.Companion.EMPTY_FLUID
+import org.gtreimagined.gtlib.recipe.map.IRecipeMap.Companion.EMPTY_ITEM
 
 class DesulfurizerRecipeHandler(tile: BlockEntityDesulfurizer) : MachineRecipeHandler<BlockEntityDesulfurizer>(tile) {
     val secondRecipeHandler: MachineRecipeHandler<BlockEntityDesulfurizer> = object: MachineRecipeHandler<BlockEntityDesulfurizer>(tile){
+        override fun findRecipe(): IRecipe? {
+            if (lastRecipe != null) {
+                activeRecipe = lastRecipe
+                if (canRecipeContinue()) {
+                    activeRecipe = null
+                    return lastRecipe
+                }
+                activeRecipe = null
+            }
+            val map = recipeMap
+            return if (map != null) map.find(
+                tile.itemHandler.map { it.inputs }.orElse(EMPTY_ITEM)!!,
+                tile.fluidHandler.map {
+                    if (it is MultiMachineFluidHandler){
+                        return@map it.inputHatches[0].inputs + it.inputHatches[2].inputs
+                    }
+                    it.inputs
+                }.orElse(EMPTY_FLUID)!!,
+                tile.getMachineTier(), this::validateRecipe) else null
+        }
+
+        override fun addOutputs() {
+            val activeRecipe = activeRecipe ?: return
+            if (activeRecipe.hasOutputItems()) {
+                tile.itemHandler.ifPresent { h ->
+                    //Roll the chances here..
+                    val out: Array<ItemStack> =
+                        activeRecipe.getOutputItems(true).toList().toTypedArray()
+                    if (h.canOutputsFit(out)) {
+                        h.addOutputs(*out)
+                    }
+                    tile.onMachineEvent(MachineEvent.ITEMS_OUTPUTTED)
+                }
+            }
+            if (activeRecipe.hasOutputFluids()) {
+                tile.fluidHandler.ifPresent { h ->
+                    if (h is MultiMachineFluidHandler){
+                        h.outputHatches[1].addOutputs(activeRecipe.outputFluids[0])
+                        h.outputHatches[5].addOutputs(activeRecipe.outputFluids[1])
+                        tile.onMachineEvent(MachineEvent.FLUIDS_OUTPUTTED)
+                    }
+                }
+            }
+        }
+
         override fun validateRecipe(r: IRecipe?): Boolean {
             if (r != null){
                 if (this@DesulfurizerRecipeHandler.activeRecipe == r) return false
@@ -19,6 +69,51 @@ class DesulfurizerRecipeHandler(tile: BlockEntityDesulfurizer) : MachineRecipeHa
         }
     }
     val thirdRecipeHandler: MachineRecipeHandler<BlockEntityDesulfurizer> = object: MachineRecipeHandler<BlockEntityDesulfurizer>(tile){
+        override fun findRecipe(): IRecipe? {
+            if (lastRecipe != null) {
+                activeRecipe = lastRecipe
+                if (canRecipeContinue()) {
+                    activeRecipe = null
+                    return lastRecipe
+                }
+                activeRecipe = null
+            }
+            val map = recipeMap
+            return if (map != null) map.find(
+                tile.itemHandler.map { it.inputs }.orElse(EMPTY_ITEM)!!,
+                tile.fluidHandler.map {
+                    if (it is MultiMachineFluidHandler){
+                        return@map it.inputHatches[0].inputs + it.inputHatches[3].inputs
+                    }
+                    it.inputs
+                }.orElse(EMPTY_FLUID)!!,
+                tile.getMachineTier(), this::validateRecipe) else null
+        }
+
+        override fun addOutputs() {
+            val activeRecipe = activeRecipe ?: return
+            if (activeRecipe.hasOutputItems()) {
+                tile.itemHandler.ifPresent { h ->
+                    //Roll the chances here..
+                    val out: Array<ItemStack> =
+                        activeRecipe.getOutputItems(true).toList().toTypedArray()
+                    if (h.canOutputsFit(out)) {
+                        h.addOutputs(*out)
+                    }
+                    tile.onMachineEvent(MachineEvent.ITEMS_OUTPUTTED)
+                }
+            }
+            if (activeRecipe.hasOutputFluids()) {
+                tile.fluidHandler.ifPresent { h ->
+                    if (h is MultiMachineFluidHandler){
+                        h.outputHatches[2].addOutputs(activeRecipe.outputFluids[0])
+                        h.outputHatches[5].addOutputs(activeRecipe.outputFluids[1])
+                        tile.onMachineEvent(MachineEvent.FLUIDS_OUTPUTTED)
+                    }
+                }
+            }
+        }
+
         override fun validateRecipe(r: IRecipe?): Boolean {
             if (r != null){
                 if (this@DesulfurizerRecipeHandler.activeRecipe == r) return false
@@ -30,6 +125,51 @@ class DesulfurizerRecipeHandler(tile: BlockEntityDesulfurizer) : MachineRecipeHa
         }
     }
     val fourthRecipeHandler: MachineRecipeHandler<BlockEntityDesulfurizer> = object: MachineRecipeHandler<BlockEntityDesulfurizer>(tile){
+        override fun findRecipe(): IRecipe? {
+            if (lastRecipe != null) {
+                activeRecipe = lastRecipe
+                if (canRecipeContinue()) {
+                    activeRecipe = null
+                    return lastRecipe
+                }
+                activeRecipe = null
+            }
+            val map = recipeMap
+            return if (map != null) map.find(
+                tile.itemHandler.map { it.inputs }.orElse(EMPTY_ITEM)!!,
+                tile.fluidHandler.map {
+                    if (it is MultiMachineFluidHandler){
+                        return@map it.inputHatches[0].inputs + it.inputHatches[4].inputs
+                    }
+                    it.inputs
+                }.orElse(EMPTY_FLUID)!!,
+                tile.getMachineTier(), this::validateRecipe) else null
+        }
+
+        override fun addOutputs() {
+            val activeRecipe = activeRecipe ?: return
+            if (activeRecipe.hasOutputItems()) {
+                tile.itemHandler.ifPresent { h ->
+                    //Roll the chances here..
+                    val out: Array<ItemStack> =
+                        activeRecipe.getOutputItems(true).toList().toTypedArray()
+                    if (h.canOutputsFit(out)) {
+                        h.addOutputs(*out)
+                    }
+                    tile.onMachineEvent(MachineEvent.ITEMS_OUTPUTTED)
+                }
+            }
+            if (activeRecipe.hasOutputFluids()) {
+                tile.fluidHandler.ifPresent { h ->
+                    if (h is MultiMachineFluidHandler){
+                        h.outputHatches[3].addOutputs(activeRecipe.outputFluids[0])
+                        h.outputHatches[5].addOutputs(activeRecipe.outputFluids[1])
+                        tile.onMachineEvent(MachineEvent.FLUIDS_OUTPUTTED)
+                    }
+                }
+            }
+        }
+
         override fun validateRecipe(r: IRecipe?): Boolean {
             if (r != null){
                 if (this@DesulfurizerRecipeHandler.activeRecipe == r) return false
@@ -41,6 +181,51 @@ class DesulfurizerRecipeHandler(tile: BlockEntityDesulfurizer) : MachineRecipeHa
         }
     }
     val fifthRecipeHandler: MachineRecipeHandler<BlockEntityDesulfurizer> = object: MachineRecipeHandler<BlockEntityDesulfurizer>(tile){
+        override fun findRecipe(): IRecipe? {
+            if (lastRecipe != null) {
+                activeRecipe = lastRecipe
+                if (canRecipeContinue()) {
+                    activeRecipe = null
+                    return lastRecipe
+                }
+                activeRecipe = null
+            }
+            val map = recipeMap
+            return if (map != null) map.find(
+                tile.itemHandler.map { it.inputs }.orElse(EMPTY_ITEM)!!,
+                tile.fluidHandler.map {
+                    if (it is MultiMachineFluidHandler){
+                        return@map it.inputHatches[0].inputs + it.inputHatches[5].inputs
+                    }
+                    it.inputs
+                }.orElse(EMPTY_FLUID)!!,
+                tile.getMachineTier(), this::validateRecipe) else null
+        }
+
+        override fun addOutputs() {
+            val activeRecipe = activeRecipe ?: return
+            if (activeRecipe.hasOutputItems()) {
+                tile.itemHandler.ifPresent { h ->
+                    //Roll the chances here..
+                    val out: Array<ItemStack> =
+                        activeRecipe.getOutputItems(true).toList().toTypedArray()
+                    if (h.canOutputsFit(out)) {
+                        h.addOutputs(*out)
+                    }
+                    tile.onMachineEvent(MachineEvent.ITEMS_OUTPUTTED)
+                }
+            }
+            if (activeRecipe.hasOutputFluids()) {
+                tile.fluidHandler.ifPresent { h ->
+                    if (h is MultiMachineFluidHandler){
+                        h.outputHatches[4].addOutputs(activeRecipe.outputFluids[0])
+                        h.outputHatches[5].addOutputs(activeRecipe.outputFluids[1])
+                        tile.onMachineEvent(MachineEvent.FLUIDS_OUTPUTTED)
+                    }
+                }
+            }
+        }
+
         override fun validateRecipe(r: IRecipe?): Boolean {
             if (r != null){
                 if (this@DesulfurizerRecipeHandler.activeRecipe == r) return false
@@ -51,6 +236,52 @@ class DesulfurizerRecipeHandler(tile: BlockEntityDesulfurizer) : MachineRecipeHa
             return super.validateRecipe(r)
         }
     }
+
+    override fun findRecipe(): IRecipe? {
+        if (lastRecipe != null) {
+            activeRecipe = lastRecipe
+            if (canRecipeContinue()) {
+                activeRecipe = null
+                return lastRecipe
+            }
+            activeRecipe = null
+        }
+        val map = recipeMap
+        return if (map != null) map.find(
+            tile.itemHandler.map { it.inputs }.orElse(EMPTY_ITEM)!!,
+            tile.fluidHandler.map {
+                if (it is MultiMachineFluidHandler){
+                    return@map it.inputHatches[0].inputs + it.inputHatches[1].inputs
+                }
+                it.inputs
+            }.orElse(EMPTY_FLUID)!!,
+            tile.getMachineTier(), this::validateRecipe) else null
+    }
+
+    override fun addOutputs() {
+        val activeRecipe = activeRecipe ?: return
+        if (activeRecipe.hasOutputItems()) {
+            tile.itemHandler.ifPresent { h ->
+                //Roll the chances here..
+                val out: Array<ItemStack> =
+                    activeRecipe.getOutputItems(true).toList().toTypedArray()
+                if (h.canOutputsFit(out)) {
+                    h.addOutputs(*out)
+                }
+                tile.onMachineEvent(MachineEvent.ITEMS_OUTPUTTED)
+            }
+        }
+        if (activeRecipe.hasOutputFluids()) {
+            tile.fluidHandler.ifPresent { h ->
+                if (h is MultiMachineFluidHandler){
+                    h.outputHatches[0].addOutputs(activeRecipe.outputFluids[0])
+                    h.outputHatches[5].addOutputs(activeRecipe.outputFluids[1])
+                    tile.onMachineEvent(MachineEvent.FLUIDS_OUTPUTTED)
+                }
+            }
+        }
+    }
+
     override fun onServerUpdate() {
         super.onServerUpdate()
         secondRecipeHandler.onServerUpdate()

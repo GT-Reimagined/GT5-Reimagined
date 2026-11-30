@@ -148,8 +148,22 @@ public class Structures {
 
         DESULFURIZER.setStructure(BlockEntityDesulfurizer.class, b -> b.part("main")
                 .of("H~H", "HHH", "HHH").of("CCC", "CPC", "CCC").of(1).of(1).of(1).of(1).of("OOO", "OOO", "OOO").build()
-                .at('H', GT5RBlocks.STAINLESS_STEEL_CASING, INPUT_HATCH, ENERGY_HATCH)
-                .atElement('C', ofChain(StructureUtility.<BlockEntityDesulfurizer>ofBlock(GT5RBlocks.STAINLESS_STEEL_CASING)))
+                .atElement('H', ofChain(StructureUtility.<BlockEntityDesulfurizer>ofBlock(GT5RBlocks.STAINLESS_STEEL_CASING), ofHatch(ENERGY_HATCH), ofHatch(INPUT_HATCH, (blockEntityDesulfurizer, world, pos, machine, handler) -> {
+                    if (blockEntityDesulfurizer.isBottomInputPlaced()) return false;
+                    blockEntityDesulfurizer.setBottomInputPlaced(true);
+                    return true;
+                })))
+                .atElement('C', ofChain(StructureUtility.<BlockEntityDesulfurizer>ofBlock(GT5RBlocks.STAINLESS_STEEL_CASING), ofHatch(INPUT_HATCH, (desulfurizer, world, pos, machine, handler) -> {
+                    int currentY = pos.getY() - desulfurizer.getBlockPos().getY();
+                    if (desulfurizer.getInputHatchSet().contains(currentY)) return false;
+                    desulfurizer.getInputHatchSet().add(currentY);
+                    return true;
+                }), ofHatch(OUTPUT_HATCH, (desulfurizer, world, pos, machine, handler) -> {
+                    int currentY = pos.getY() - desulfurizer.getBlockPos().getY();
+                    if (desulfurizer.getOutputHatchSet().contains(currentY)) return false;
+                    desulfurizer.getOutputHatchSet().add(currentY);
+                    return true;
+                })))
                 .at('P', GT5RBlocks.STAINLESS_STEEL_PIPE_CASING)
                 .at('O', GT5RBlocks.STAINLESS_STEEL_CASING, OUTPUT_HATCH, ENERGY_HATCH)
                 .build()
