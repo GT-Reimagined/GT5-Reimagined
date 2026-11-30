@@ -14,6 +14,7 @@ import org.gtreimagined.gtlib.recipe.ingredient.RecipeIngredient;
 import static org.gtreimagined.gt5r.data.GT5RRecipeTags.COMPLICATED_RECIPE;
 import static org.gtreimagined.gt5r.data.Materials.*;
 import static org.gtreimagined.gt5r.data.RecipeMaps.CHEMICAL_REACTOR;
+import static org.gtreimagined.gt5r.data.RecipeMaps.DESULFURIZER;
 import static org.gtreimagined.gtcore.data.GTCoreItems.SELECTOR_TAG_INGREDIENTS;
 import static org.gtreimagined.gtlib.Ref.L;
 import static org.gtreimagined.gtlib.data.GTMaterialTypes.*;
@@ -42,6 +43,12 @@ public class ChemicalReactorLoader {
         CHEMICAL_REACTOR.RB().fi(Hydrogen.getGas(250), SulfuricFuelOil.getLiquid(3000)).fo(FuelOil.getLiquid(3000), HydrogenSulfide.getGas(250)).add("fuel_oil",40, 30);
         CHEMICAL_REACTOR.RB().fi(Hydrogen.getGas(250), SulfuricDiesel.getLiquid(3000)).fo(Diesel.getLiquid(3000), HydrogenSulfide.getGas(250)).add("diesel",40, 30);
         CHEMICAL_REACTOR.RB().fi(Hydrogen.getGas(250), SulfuricKerosene.getLiquid(3000)).fo(Kerosene.getLiquid(3000), HydrogenSulfide.getGas(250)).add("kerosene",40, 30);
+        DESULFURIZER.RB().fi(Hydrogen.getGas(125), NaturalGas.getGas(2000)).fo(RefineryGas.getGas(2000), HydrogenSulfide.getGas(125)).add("refinery_gas",20, 30);
+        DESULFURIZER.RB().fi(Hydrogen.getGas(125), SulfuricGas.getGas(1000)).fo(RefineryGas.getGas(1000), HydrogenSulfide.getGas(125)).add("refinery_gas_1",20, 30);
+        DESULFURIZER.RB().fi(Hydrogen.getGas(250), SulfuricNaphtha.getLiquid(3000)).fo(Naphtha.getLiquid(3000), HydrogenSulfide.getGas(250)).add("naphtha",40, 30);
+        DESULFURIZER.RB().fi(Hydrogen.getGas(250), SulfuricFuelOil.getLiquid(3000)).fo(FuelOil.getLiquid(3000), HydrogenSulfide.getGas(250)).add("fuel_oil",40, 30);
+        DESULFURIZER.RB().fi(Hydrogen.getGas(250), SulfuricDiesel.getLiquid(3000)).fo(Diesel.getLiquid(3000), HydrogenSulfide.getGas(250)).add("diesel",40, 30);
+        DESULFURIZER.RB().fi(Hydrogen.getGas(250), SulfuricKerosene.getLiquid(3000)).fo(Kerosene.getLiquid(3000), HydrogenSulfide.getGas(250)).add("kerosene",40, 30);
     }
 
     private static void addShared(){
