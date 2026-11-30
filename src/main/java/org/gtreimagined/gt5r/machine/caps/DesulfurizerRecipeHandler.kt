@@ -58,6 +58,21 @@ class DesulfurizerRecipeHandler(tile: BlockEntityDesulfurizer) : MachineRecipeHa
             }
         }
 
+        override fun canOutput(): Boolean {
+            val activeRecipe = activeRecipe?: return false
+            //ignore chance for canOutput.
+            if (tile.itemHandler.isPresent && activeRecipe.hasOutputItems() && !tile.itemHandler.map { t ->
+                    t.canOutputsFit(activeRecipe.getOutputItems(false).toList().toTypedArray())
+                }.orElse(false)!!) return false
+            return !tile.fluidHandler.isPresent || !activeRecipe.hasOutputFluids() || tile.fluidHandler.map {
+                if (it is MultiMachineFluidHandler) {
+                    return@map it.outputHatches[1].canOutputsFit(listOf(activeRecipe.outputFluids[0])) &&
+                            it.outputHatches[5].canOutputsFit(listOf(activeRecipe.outputFluids[1]))
+                }
+                false
+            }.orElse(false)!!
+        }
+
         override fun validateRecipe(r: IRecipe?): Boolean {
             if (r != null){
                 if (this@DesulfurizerRecipeHandler.activeRecipe == r) return false
@@ -112,6 +127,21 @@ class DesulfurizerRecipeHandler(tile: BlockEntityDesulfurizer) : MachineRecipeHa
                     }
                 }
             }
+        }
+
+        override fun canOutput(): Boolean {
+            val activeRecipe = activeRecipe?: return false
+            //ignore chance for canOutput.
+            if (tile.itemHandler.isPresent && activeRecipe.hasOutputItems() && !tile.itemHandler.map { t ->
+                    t.canOutputsFit(activeRecipe.getOutputItems(false).toList().toTypedArray())
+                }.orElse(false)!!) return false
+            return !tile.fluidHandler.isPresent || !activeRecipe.hasOutputFluids() || tile.fluidHandler.map {
+                if (it is MultiMachineFluidHandler) {
+                    return@map it.outputHatches[2].canOutputsFit(listOf(activeRecipe.outputFluids[0])) &&
+                            it.outputHatches[5].canOutputsFit(listOf(activeRecipe.outputFluids[1]))
+                }
+                false
+            }.orElse(false)!!
         }
 
         override fun validateRecipe(r: IRecipe?): Boolean {
@@ -170,6 +200,21 @@ class DesulfurizerRecipeHandler(tile: BlockEntityDesulfurizer) : MachineRecipeHa
             }
         }
 
+        override fun canOutput(): Boolean {
+            val activeRecipe = activeRecipe?: return false
+            //ignore chance for canOutput.
+            if (tile.itemHandler.isPresent && activeRecipe.hasOutputItems() && !tile.itemHandler.map { t ->
+                    t.canOutputsFit(activeRecipe.getOutputItems(false).toList().toTypedArray())
+                }.orElse(false)!!) return false
+            return !tile.fluidHandler.isPresent || !activeRecipe.hasOutputFluids() || tile.fluidHandler.map {
+                if (it is MultiMachineFluidHandler) {
+                    return@map it.outputHatches[3].canOutputsFit(listOf(activeRecipe.outputFluids[0])) &&
+                            it.outputHatches[5].canOutputsFit(listOf(activeRecipe.outputFluids[1]))
+                }
+                false
+            }.orElse(false)!!
+        }
+
         override fun validateRecipe(r: IRecipe?): Boolean {
             if (r != null){
                 if (this@DesulfurizerRecipeHandler.activeRecipe == r) return false
@@ -226,6 +271,21 @@ class DesulfurizerRecipeHandler(tile: BlockEntityDesulfurizer) : MachineRecipeHa
             }
         }
 
+        override fun canOutput(): Boolean {
+            val activeRecipe = activeRecipe?: return false
+            //ignore chance for canOutput.
+            if (tile.itemHandler.isPresent && activeRecipe.hasOutputItems() && !tile.itemHandler.map { t ->
+                    t.canOutputsFit(activeRecipe.getOutputItems(false).toList().toTypedArray())
+                }.orElse(false)!!) return false
+            return !tile.fluidHandler.isPresent || !activeRecipe.hasOutputFluids() || tile.fluidHandler.map {
+                if (it is MultiMachineFluidHandler) {
+                    return@map it.outputHatches[4].canOutputsFit(listOf(activeRecipe.outputFluids[0])) &&
+                            it.outputHatches[5].canOutputsFit(listOf(activeRecipe.outputFluids[1]))
+                }
+                false
+            }.orElse(false)!!
+        }
+
         override fun validateRecipe(r: IRecipe?): Boolean {
             if (r != null){
                 if (this@DesulfurizerRecipeHandler.activeRecipe == r) return false
@@ -280,6 +340,20 @@ class DesulfurizerRecipeHandler(tile: BlockEntityDesulfurizer) : MachineRecipeHa
                 }
             }
         }
+    }
+    override fun canOutput(): Boolean {
+        val activeRecipe = activeRecipe?: return false
+        //ignore chance for canOutput.
+        if (tile.itemHandler.isPresent && activeRecipe.hasOutputItems() && !tile.itemHandler.map { t ->
+                t.canOutputsFit(activeRecipe.getOutputItems(false).toList().toTypedArray())
+            }.orElse(false)!!) return false
+        return !tile.fluidHandler.isPresent || !activeRecipe.hasOutputFluids() || tile.fluidHandler.map {
+            if (it is MultiMachineFluidHandler) {
+                return@map it.outputHatches[0].canOutputsFit(listOf(activeRecipe.outputFluids[0])) &&
+                        it.outputHatches[5].canOutputsFit(listOf(activeRecipe.outputFluids[1]))
+            }
+            false
+        }.orElse(false)!!
     }
 
     override fun onServerUpdate() {
