@@ -147,7 +147,7 @@ public class Structures {
 
 
         DESULFURIZER.setStructure(BlockEntityDesulfurizer.class, b -> b.part("main")
-                .of("H~H", "HHH", "HHH").of("CCC", "CPC", "CCC").of(1).of(1).of(1).of(1).of("OOO", "OOO", "OOO").build()
+                .of("OOO", "OOO", "OOO").of("CCC", "CPC", "CCC").of(1).of(1).of(1).of(1).of("H~H", "HHH", "HHH").build()
                 .atElement('H', ofChain(StructureUtility.<BlockEntityDesulfurizer>ofBlock(GT5RBlocks.STAINLESS_STEEL_CASING), ofHatch(ENERGY_HATCH), ofHatch(INPUT_HATCH, (blockEntityDesulfurizer, world, pos, machine, handler) -> {
                     if (blockEntityDesulfurizer.isBottomInputPlaced()) return false;
                     blockEntityDesulfurizer.setBottomInputPlaced(true);
@@ -166,7 +166,7 @@ public class Structures {
                 })))
                 .at('P', GT5RBlocks.STAINLESS_STEEL_PIPE_CASING)
                 .at('O', GT5RBlocks.STAINLESS_STEEL_CASING, OUTPUT_HATCH, ENERGY_HATCH)
-                .build()
+                .offset(1, 6, 0).build()
         );
         DISTLLATION_TOWER.setStructure(BlockEntityDistillationTower.class, b -> b.part("bottom")
                 .of("H~H", "HHH", "HHH").build()
