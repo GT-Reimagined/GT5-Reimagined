@@ -26,7 +26,7 @@ class DesulfurizerRecipeHandler(tile: BlockEntityDesulfurizer) : MachineRecipeHa
             return if (map != null) map.find(
                 tile.itemHandler.map { it.inputs }.orElse(EMPTY_ITEM)!!,
                 tile.fluidHandler.map {
-                    if (it is MultiMachineFluidHandler){
+                    if (it is MultiMachineFluidHandler && it.inputHatches.size == 6){
                         return@map it.inputHatches[0].inputs + it.inputHatches[2].inputs
                     }
                     it.inputs
@@ -97,7 +97,7 @@ class DesulfurizerRecipeHandler(tile: BlockEntityDesulfurizer) : MachineRecipeHa
             return if (map != null) map.find(
                 tile.itemHandler.map { it.inputs }.orElse(EMPTY_ITEM)!!,
                 tile.fluidHandler.map {
-                    if (it is MultiMachineFluidHandler){
+                    if (it is MultiMachineFluidHandler && it.inputHatches.size == 6){
                         return@map it.inputHatches[0].inputs + it.inputHatches[3].inputs
                     }
                     it.inputs
@@ -168,7 +168,7 @@ class DesulfurizerRecipeHandler(tile: BlockEntityDesulfurizer) : MachineRecipeHa
             return if (map != null) map.find(
                 tile.itemHandler.map { it.inputs }.orElse(EMPTY_ITEM)!!,
                 tile.fluidHandler.map {
-                    if (it is MultiMachineFluidHandler){
+                    if (it is MultiMachineFluidHandler && it.inputHatches.size == 6){
                         return@map it.inputHatches[0].inputs + it.inputHatches[4].inputs
                     }
                     it.inputs
@@ -239,7 +239,7 @@ class DesulfurizerRecipeHandler(tile: BlockEntityDesulfurizer) : MachineRecipeHa
             return if (map != null) map.find(
                 tile.itemHandler.map { it.inputs }.orElse(EMPTY_ITEM)!!,
                 tile.fluidHandler.map {
-                    if (it is MultiMachineFluidHandler){
+                    if (it is MultiMachineFluidHandler && it.inputHatches.size == 6){
                         return@map it.inputHatches[0].inputs + it.inputHatches[5].inputs
                     }
                     it.inputs
@@ -310,7 +310,7 @@ class DesulfurizerRecipeHandler(tile: BlockEntityDesulfurizer) : MachineRecipeHa
         return if (map != null) map.find(
             tile.itemHandler.map { it.inputs }.orElse(EMPTY_ITEM)!!,
             tile.fluidHandler.map {
-                if (it is MultiMachineFluidHandler){
+                if (it is MultiMachineFluidHandler && it.inputHatches.size == 6){
                     return@map it.inputHatches[0].inputs + it.inputHatches[1].inputs
                 }
                 it.inputs
