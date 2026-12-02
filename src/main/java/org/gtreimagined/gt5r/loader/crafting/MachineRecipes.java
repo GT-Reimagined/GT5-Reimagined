@@ -949,6 +949,13 @@ public class MachineRecipes {
                         .put('H', HULL.getItem(HV))
                         .put('C', TIER_CIRCUITS.apply(HV))
                         .build(), "OPO", "CHC", "OPO"));
+        add(DESULFURIZER, HV, (m,item) -> provider.addItemRecipe(output, "machines", item,
+                ImmutableMap.<Character, Object>builder()
+                        .put('P', GT5RCovers.COVER_PUMP.getItem(HV).getItem())
+                        .put('I', GT5RBlocks.FLUID_PIPE_STAINLESS_STEEL.getBlock(PipeSize.LARGE))
+                        .put('H', HULL.getItem(HV))
+                        .put('C', TIER_CIRCUITS.apply(HV))
+                        .build(), "CPC", "IHI", "CPC"));
         add(DISTLLATION_TOWER, HV, (m,item) -> provider.addItemRecipe(output, "machines", item,
                 ImmutableMap.<Character, Object>builder()
                         .put('P', GT5RCovers.COVER_PUMP.getItem(HV).getItem())
