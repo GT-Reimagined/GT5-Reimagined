@@ -139,6 +139,7 @@ public class BlockEntityNuclearReactorCore extends BlockEntityMachine<BlockEntit
     @Override
     public void onLoad() {
         super.onLoad();
+        if (level == null || !isServerSide()) return;
         TileTicker.SERVER_TICK_POST.add(this);
         TileTicker.SERVER_TICK_PO2T.add(this);
     }
