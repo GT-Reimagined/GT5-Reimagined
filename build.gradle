@@ -192,6 +192,7 @@ dependencies {
     modRuntimeOnly("mekanism:Mekanism:${project.minecraft_version}-${project.mekanism_version}:generators")// Mekanism: Generators
     modRuntimeOnly("mekanism:Mekanism:${project.minecraft_version}-${project.mekanism_version}:tools")// Mekanism: Tools
     modLocalRuntime("curse.maven:spark-361579:4738952")
+    modLocalRuntime("curse.maven:betterrandomsourceconcurrencycrash-876246:4592147")
 }
 
 compileKotlin {
