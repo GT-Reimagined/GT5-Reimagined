@@ -7,14 +7,12 @@ import brachy.modularui.screen.UISettings
 import brachy.modularui.value.sync.IntSyncValue
 import brachy.modularui.value.sync.PanelSyncManager
 import brachy.modularui.widgets.ButtonWidget
-import com.ibm.icu.impl.ValidIdentifiers
 import net.minecraft.client.gui.screens.Screen
 import net.minecraft.core.Direction
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.block.entity.BlockEntity
-import org.apache.commons.lang3.ObjectUtils.mode
 import org.gtreimagined.gt5r.blockentity.single.extender.BlockEntityExtender
 import org.gtreimagined.gtlib.blockentity.BlockEntityMachine
 import org.gtreimagined.gtlib.blockentity.pipe.BlockEntityPipe
@@ -71,6 +69,11 @@ class CoverRobotArm(source: ICoverHandler<*>, tier: Tier, side: Direction, facto
             isExport = true
         }
         if (stack is ItemStack && !isExport && machine is BlockEntityMachine<*> && inputSide) {
+            if (!getInventory(SlotTypes.STORAGE).getStackInSlot(0).isEmpty){
+                if (filter.onTransfer(stack, true, simulate)){
+                    return true
+                }
+            }
             if (machine.itemHandler.isPresent) {
                 if (stack.isEmpty) return true
                 if (slotLimit > 0 && stack.count < slotLimit) return true

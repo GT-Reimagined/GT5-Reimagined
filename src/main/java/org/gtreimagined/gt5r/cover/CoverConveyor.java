@@ -55,7 +55,7 @@ public class CoverConveyor extends CoverBasicTransport implements IFilterableHan
     public static String ID = "conveyor";
 
     private boolean extracting = true;
-    private final CoverItemFilter filter;
+    protected final CoverItemFilter filter;
 
     public static final Map<Tier, Integer> speeds = ImmutableMap.<Tier, Integer>builder().
             put(Tier.LV, 400)

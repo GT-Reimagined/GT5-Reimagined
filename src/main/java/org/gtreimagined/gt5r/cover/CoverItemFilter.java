@@ -99,9 +99,7 @@ public class CoverItemFilter extends CoverFilter {
                 }
             }
             boolean matches = ignoreNBT ? item.is(filter.getItem()) : ItemHandlerHelper.canItemStacksStack(item, filter);
-            if (blacklist == matches){
-                return true;
-            }
+            return blacklist == matches;
         }
         return false;
     }
