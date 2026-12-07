@@ -60,7 +60,7 @@ class CoverRobotArm(source: ICoverHandler<*>, tier: Tier, side: Direction, facto
         if (tile is BlockEntityMachine<*>) machine = tile
         var isExport = exportMode.isExport
         if (tile is BlockEntityExtender) {
-            val extended: BlockEntity? = tile.getExtendedBlockEntity(side)
+            val extended: BlockEntity? = tile.getExtendedBlockEntity(side).second()
             if (extended is BlockEntityMachine<*>) machine = extended
         }
         if (tile is BlockEntityPipe<*> && !exportMode.isExport){
@@ -130,7 +130,7 @@ class CoverRobotArm(source: ICoverHandler<*>, tier: Tier, side: Direction, facto
                 if (tile is BlockEntityMachine<*>) machine = tile
                 var isExport = exportMode.isExport
                 if (tile is BlockEntityExtender) {
-                    val extended: BlockEntity? = tile.getExtendedBlockEntity(side)
+                    val extended: BlockEntity? = tile.getExtendedBlockEntity(side).second()
                     if (extended is BlockEntityMachine<*>) machine = extended
                 }
                 if (tile is BlockEntityPipe<*> && !exportMode.isExport){

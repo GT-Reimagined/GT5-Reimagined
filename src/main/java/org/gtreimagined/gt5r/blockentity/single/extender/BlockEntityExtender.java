@@ -1,5 +1,6 @@
 package org.gtreimagined.gt5r.blockentity.single.extender;
 
+import it.unimi.dsi.fastutil.Pair;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
@@ -27,30 +28,10 @@ public abstract class BlockEntityExtender extends BlockEntityMachine<BlockEntity
     }
 
     @Override
-    public boolean wrenchMachine(Player player, BlockHitResult res, boolean crouch) {
-        return false;
-    }
-
-    @Override
-    public InteractionResult onInteractServer(BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit, @Nullable GTToolType type) {
-        if (type == GTTools.WRENCH_ALT) {
-            if (setOutputFacing(player, Utils.getInteractSide(hit))) {
-                Utils.damageStack(player.getItemInHand(hand), hand, player);
-                return InteractionResult.SUCCESS;
-            }
-        }
-        if (type == GTTools.WRENCH){
-            if (setFacing(player, Utils.getInteractSide(hit))) {
-                Utils.damageStack(player.getItemInHand(hand), hand, player);
-                return InteractionResult.SUCCESS;
-            }
-        }
-        return super.onInteractServer(state, world, pos, player, hand, hit, type);
-    }
-
-    @Override
-    public BlockEntity getExtendedBlockEntity(Direction side) {
-        return side == getOutputFacing() ? getCachedBlockEntity(getSecondaryOutputFacing()) : getCachedBlockEntity(getOutputFacing());
+    public Pair<Direction, BlockEntity> getExtendedBlockEntity(Direction side) {
+        BlockEntity be = side == getOutputFacing() ? getCachedBlockEntity(getSecondaryOutputFacing()) : getCachedBlockEntity(getOutputFacing());
+        Direction face = side == getOutputFacing() ? getSecondaryOutputFacing().getOpposite() : getOutputFacing().getOpposite();
+        return Pair.of(face, be);
     }
 
     private boolean isNotExtendingBlockEntity(BlockEntity entity) {
@@ -63,9 +44,9 @@ public abstract class BlockEntityExtender extends BlockEntityMachine<BlockEntity
     public @NotNull <U> LazyOptional<U> getCapability(@NotNull Capability<U> cap, @Nullable Direction side) {
         if (canExtendCapability(cap) && side != null) {
             Direction output;
-            if (side == this.getFacing()){
-                output = this.getOutputFacing();
-            } else output = this.getFacing();
+            if (side == this.getOutputFacing()){
+                output = this.getSecondaryOutputFacing();
+            } else output = this.getOutputFacing();
             BlockEntity neighbor = this.getCachedBlockEntity(output);
             if (neighbor != null && isNotExtendingBlockEntity(neighbor)) {
                 return neighbor.getCapability(cap, output.getOpposite());

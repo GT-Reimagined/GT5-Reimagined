@@ -22,7 +22,7 @@ public class ExtenderSidedFluidWrapper extends FluidHandlerSidedWrapper {
     }
 
     LazyOptional<IFluidHandler> getFluidHandler(Direction facing) {
-        Direction side = facing == blockEntity.getFacing() ? blockEntity.getOutputFacing() : blockEntity.getFacing();
+        Direction side = facing == blockEntity.getOutputFacing() ? blockEntity.getSecondaryOutputFacing() : blockEntity.getOutputFacing();
         BlockEntity entity = blockEntity.getCachedBlockEntity(side);
         if (entity == null) return LazyOptional.empty();
         return entity.getCapability(ForgeCapabilities.FLUID_HANDLER, side.getOpposite());

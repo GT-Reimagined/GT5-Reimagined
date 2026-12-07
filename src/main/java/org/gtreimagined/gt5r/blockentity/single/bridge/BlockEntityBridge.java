@@ -4,7 +4,7 @@ import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.util.LazyOptional;
 import org.gtreimagined.gt5r.blockentity.single.extender.BlockEntityExtender;
 import org.gtreimagined.gtlib.blockentity.BlockEntityMachine;
-import org.gtreimagined.gtlib.blockentity.IExtendingBlockEntity;
+import org.gtreimagined.gtlib.blockentity.IBridgeBlockEntity;
 import org.gtreimagined.gtlib.machine.types.Machine;
 import org.gtreimagined.gtlib.util.Utils;
 import net.minecraft.core.BlockPos;
@@ -14,13 +14,13 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-public abstract class BlockEntityBridge extends BlockEntityMachine<BlockEntityBridge> implements IExtendingBlockEntity {
+public abstract class BlockEntityBridge extends BlockEntityMachine<BlockEntityBridge> implements IBridgeBlockEntity {
     public BlockEntityBridge(Machine<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
     }
 
     @Override
-    public BlockEntity getExtendedBlockEntity(Direction side) {
+    public BlockEntity getBridgedBlockEntity(Direction side) {
         BlockEntity entity = getCachedBlockEntity(side);
         return canBridgeBlockEntity(entity) && isNotExtendingBlockEntity(entity) ? entity : null;
     }

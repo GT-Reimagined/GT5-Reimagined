@@ -21,7 +21,7 @@ public class BlockEntityUniversalExtender extends BlockEntityInventoryTankExtend
     @Override
     public int getStrongRedstonePower(Direction facing) {
         if (facing == this.getOutputFacing() && getCachedBlockEntity(facing) instanceof BlockEntityMachine<?> machine){
-            return machine.getStrongRedstonePower(this.getFacing().getOpposite());
+            return machine.getStrongRedstonePower(this.getSecondaryOutputFacing().getOpposite());
         }
         return super.getStrongRedstonePower(facing);
     }
@@ -29,7 +29,7 @@ public class BlockEntityUniversalExtender extends BlockEntityInventoryTankExtend
     @Override
     public int getWeakRedstonePower(Direction facing) {
         if (facing == this.getOutputFacing() && getCachedBlockEntity(facing) instanceof BlockEntityMachine<?> machine){
-            return machine.getWeakRedstonePower(this.getFacing().getOpposite());
+            return machine.getWeakRedstonePower(this.getSecondaryOutputFacing().getOpposite());
         }
         return super.getWeakRedstonePower(facing);
     }

@@ -5,14 +5,13 @@ import net.minecraft.core.registries.Registries;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.util.LazyOptional;
 import org.gtreimagined.gtlib.blockentity.BlockEntityMachine;
-import org.gtreimagined.gtlib.blockentity.IExtendingBlockEntity;
+import org.gtreimagined.gtlib.blockentity.IBridgeBlockEntity;
 import org.gtreimagined.gtlib.machine.MachineState;
 import org.gtreimagined.gtlib.machine.types.Machine;
 import org.gtreimagined.gtlib.tool.GTToolType;
 import org.gtreimagined.gtlib.util.Utils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.Registry;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -31,7 +30,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
-public abstract class BlockEntityMiniPortal extends BlockEntityMachine<BlockEntityMiniPortal> implements IExtendingBlockEntity {
+public abstract class BlockEntityMiniPortal extends BlockEntityMachine<BlockEntityMiniPortal> implements IBridgeBlockEntity {
 
     public static List<BlockEntityMiniPortal>
             sListWorldSide  = new ArrayList<>();
@@ -235,7 +234,7 @@ public abstract class BlockEntityMiniPortal extends BlockEntityMachine<BlockEnti
     }
 
     @Override
-    public BlockEntity getExtendedBlockEntity(Direction side) {
+    public BlockEntity getBridgedBlockEntity(Direction side) {
         if (otherSide != null && !otherSide.isRemoved()){
             return otherSide.getCachedBlockEntity(side);
         }

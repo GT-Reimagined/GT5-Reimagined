@@ -116,8 +116,7 @@ public class Textures {
 
     public static final IOverlayTexturer EXTENDER = (type, state, tier, index) -> {
         Texture texture = new Texture(GT5Reimagined.ID, "block/machine/overlay/extender/side");
-        Texture front = new Texture(GT5Reimagined.ID, "block/machine/overlay/extender/in");
-        return new Texture[] {texture, texture, texture, front, texture, texture};
+        return new Texture[] {texture, texture, texture, texture, texture, texture};
     };
 
     public static final IOverlayTexturer TIER_SPECIFIC_OVERLAY_HANDLER = (type, state, tier, i) -> {
