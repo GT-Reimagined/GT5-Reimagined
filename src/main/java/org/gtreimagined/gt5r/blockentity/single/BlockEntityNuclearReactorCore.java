@@ -150,13 +150,13 @@ public class BlockEntityNuclearReactorCore extends BlockEntityMachine<BlockEntit
     }
 
     @Override
-    protected BlockEntity findBlockEntity(Direction side) {
+    protected BlockEntityDelegator findBlockEntityDelegator(Level level, Direction side) {
         BlockEntity entity;
         entity = level.getBlockEntity(this.getBlockPos().relative(side));
         if (entity instanceof BlockEntityUniversalExtender universalExtender) {
-            entity = universalExtender.getCachedBlockEntity(universalExtender.getFacing() == side.getOpposite() ? universalExtender.getOutputFacing() : universalExtender.getFacing());
+            entity = universalExtender.getCachedBlockEntity(universalExtender.getOutputFacing() == side.getOpposite() ? universalExtender.getSecondaryOutputFacing() : universalExtender.getOutputFacing());
         }
-        return entity;
+        return new BlockEntityDelegator(entity, side.getOpposite());
     }
 
     // 0 and 2 are at SIDE_Z_NEG(North)    1 3      -->X+
