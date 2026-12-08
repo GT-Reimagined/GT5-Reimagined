@@ -22,6 +22,7 @@ import org.gtreimagined.gt5r.data.TierMaps;
 import org.gtreimagined.gt5r.integration.tfc.TFCRegistrar;
 import org.gtreimagined.gtcore.GTCore;
 import org.gtreimagined.gtcore.data.GTCoreBlocks;
+import org.gtreimagined.gtcore.data.GTCoreCables;
 import org.gtreimagined.gtcore.data.GTCoreItems;
 import org.gtreimagined.gtcore.machine.BarrelMachine;
 import org.gtreimagined.gtcore.machine.BookShelfMachine;
@@ -678,9 +679,8 @@ public class MachineRecipes {
                         'F', GT5RBlocks.FLUID_PIPE_STAINLESS_STEEL.getBlockItem(PipeSize.NORMAL),
                         'C', GT5RBlocks.STAINLESS_STEEL_CASING,
                         'c', CIRCUITS_ADVANCED,
-                        'G', GEAR.getMaterialTag(StainlessSteel),
-                        'R', ROTOR.getMaterialTag(StainlessSteel),
-                        'S', SPRING.getMaterialTag(StainlessSteel)), "SPR", "FCF", "cPG");
+                        'G', GT5RBlocks.CABLE_GOLD.getBlock(PipeSize.SMALL),
+                        'R', GTCoreCables.WIRE_RED_ALLOY.getBlock(PipeSize.VTINY)), "GPG", "FCF", "cPR");
         provider.addItemRecipe(output, "extenders", INVENTORY_EXTENDER.getItem(NONE),
                 of('P', GT5RBlocks.ITEM_PIPE_ELECTRUM.getBlockItem(PipeSize.NORMAL),
                         'C', GT5RBlocks.SOLID_STEEL_CASING,
@@ -699,9 +699,8 @@ public class MachineRecipes {
                         'F', GT5RBlocks.FLUID_PIPE_STAINLESS_STEEL.getBlockItem(PipeSize.NORMAL),
                         'C', GT5RBlocks.STAINLESS_STEEL_CASING,
                         'c', CIRCUITS_ADVANCED,
-                        'G', GEAR.getMaterialTag(StainlessSteel),
-                        'R', ROTOR.getMaterialTag(StainlessSteel),
-                        'S', SPRING.getMaterialTag(StainlessSteel)), "FRP", "cCG", "PSF");
+                        'G', GT5RBlocks.CABLE_GOLD.getBlock(PipeSize.SMALL),
+                        'R', GTCoreCables.WIRE_RED_ALLOY.getBlock(PipeSize.VTINY)), "FGP", "cCR", "PGF");
         provider.addItemRecipe(output, "mini_portals", MINIATURE_NETHER_PORTAL.getItem(NONE), of('O', LONG_ROD.get(Obsidian), 'S', SAW.getTag()), "OOO", "OSO", "OOO");
         provider.addItemRecipe(output, "mini_portals", MINIATURE_END_PORTAL.getItem(NONE), of('R', LONG_ROD.get(Endstone), 'G', Items.GHAST_TEAR, 'E', Items.ENDER_EYE), "ERE", "RGR", "ERE");
         if (GTAPI.isModLoaded(Ref.MOD_TWILIGHT)){
