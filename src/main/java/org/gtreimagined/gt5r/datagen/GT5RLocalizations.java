@@ -227,6 +227,14 @@ public class GT5RLocalizations {
             add("tooltip.cracking_unit.7", "Clean Stainless Steel Casings for the rest (18 at least!)");
             add("tooltip.cracking_unit.8", "Optional 1x Item Hatch Input or 1x Item Hatch Output  on the middle Ring Casings");
 
+            add("tooltip.desulfurizer.0", "Controller Block for the Desulfurizer");
+            add("tooltip.desulfurizer.1", "Size(WxHxD): 3x8x3, Controller (Front bottom)");
+            add("tooltip.desulfurizer.2", "3x8x3 of Clean Stainless Steel Casings(hollow)");
+            add("tooltip.desulfurizer.3", "6x Stainless Steel Pipe Casing (Inside the Hollow Machine Casings)");
+            add("tooltip.desulfurizer.4", "7x Input Hatch (One per layer except top layer)");
+            add("tooltip.desulfurizer.5", "7x Output Hatch (One per layer except bottom layer)");
+            add("tooltip.desulfurizer.6", "1x Energy Hatch (Any bottom layer casing)");
+
             add("tooltip.distillation_tower.0", "Controller Block for the Distillation Tower");
             add("tooltip.distillation_tower.1", "Size(WxHxD): 3xhx3(Hollow), with h ranging from 3 to 12");
             add("tooltip.distillation_tower.2", "Controller (Front bottom)");
@@ -247,7 +255,7 @@ public class GT5RLocalizations {
 
             add("tooltip.large_heat_exchanger.0", "Controller Block for the Heat Exchanger");
             add("tooltip.large_heat_exchanger.1", "Size(WxHxD): 3x4x3, Controller (Front middle at bottom)");
-            add("tooltip.large_heat_exchanger.2", "3x3x4 of Stable Titanium Casings (hollow, min 24!)");
+            add("tooltip.large_heat_exchanger.2", "3x4x3 of Stable Titanium Casings (hollow, min 24!)");
             add("tooltip.large_heat_exchanger.3", "2x Titanium Pipe Casing (Inside the Hollow Machine Casings)");
             add("tooltip.large_heat_exchanger.4", "1x Distilled Water Input (Any mid layer casing)");
             add("tooltip.large_heat_exchanger.5", "1x Steam Output (Any mid layer casing)");
@@ -262,7 +270,7 @@ public class GT5RLocalizations {
             add("tooltip.implosion_compressor.5", "1x Energy Hatch (Any casing)");
             add("tooltip.implosion_compressor.6", "Solid Steel Casings for the rest (17 at least!)");
 
-            add("tooltip.large_autoclave.0", "Controller Block for the LArge Autoclave");
+            add("tooltip.large_autoclave.0", "Controller Block for the Large Autoclave");
             add("tooltip.large_autoclave.1", "Runs up to 16 Items at once");
             add("tooltip.large_autoclave.2", "Size(WxHxD):3x3x3 (Hollow), Controller (Front middle at bottom)");
             add("tooltip.large_autoclave.3", "1x Coil at Bottom center");
