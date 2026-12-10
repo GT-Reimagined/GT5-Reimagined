@@ -40,7 +40,7 @@ public abstract class BlockEntityExtender extends BlockEntityMachine<BlockEntity
     }
 
     @Override
-    public boolean canExtendTile(@NotNull Tier tier, @NotNull BlockEntity blockEntity) {
+    public boolean canExtendBlockEntity(@NotNull Tier tier, @NotNull BlockEntity blockEntity) {
         return false;
     }
 

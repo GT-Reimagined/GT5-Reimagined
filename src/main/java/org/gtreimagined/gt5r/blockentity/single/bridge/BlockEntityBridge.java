@@ -31,7 +31,7 @@ public abstract class BlockEntityBridge extends BlockEntityMachine<BlockEntityBr
     }
 
     @Override
-    public boolean canBridgeTile(@NotNull Tier tier, @NotNull BlockEntity blockEntity) {
+    public boolean canBridgeBlockEntity(@NotNull Tier tier, @NotNull BlockEntity blockEntity) {
         return canBridgeBlockEntity(blockEntity);
     }
 

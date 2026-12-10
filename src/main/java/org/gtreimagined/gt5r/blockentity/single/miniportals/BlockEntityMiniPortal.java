@@ -243,7 +243,7 @@ public abstract class BlockEntityMiniPortal extends BlockEntityMachine<BlockEnti
     }
 
     @Override
-    public boolean canBridgeTile(@NotNull Tier tier, @NotNull BlockEntity blockEntity) {
+    public boolean canBridgeBlockEntity(@NotNull Tier tier, @NotNull BlockEntity blockEntity) {
         return true;
     }
 
