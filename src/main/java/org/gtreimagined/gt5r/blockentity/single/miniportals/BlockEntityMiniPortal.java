@@ -7,6 +7,7 @@ import net.minecraftforge.common.util.LazyOptional;
 import org.gtreimagined.gtlib.blockentity.BlockEntityMachine;
 import org.gtreimagined.gtlib.blockentity.IBridgeBlockEntity;
 import org.gtreimagined.gtlib.machine.MachineState;
+import org.gtreimagined.gtlib.machine.Tier;
 import org.gtreimagined.gtlib.machine.types.Machine;
 import org.gtreimagined.gtlib.tool.GTToolType;
 import org.gtreimagined.gtlib.util.Utils;
@@ -239,6 +240,11 @@ public abstract class BlockEntityMiniPortal extends BlockEntityMachine<BlockEnti
             return otherSide.getCachedBlockEntity(side);
         }
         return this;
+    }
+
+    @Override
+    public boolean canBridgeTile(@NotNull Tier tier, @NotNull BlockEntity blockEntity) {
+        return true;
     }
 
     @NotNull

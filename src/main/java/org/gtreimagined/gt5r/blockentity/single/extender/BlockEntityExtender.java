@@ -16,6 +16,7 @@ import org.gtreimagined.gt5r.blockentity.single.bridge.BlockEntityBridge;
 import org.gtreimagined.gtlib.blockentity.BlockEntityMachine;
 import org.gtreimagined.gtlib.blockentity.IExtendingBlockEntity;
 import org.gtreimagined.gtlib.data.GTTools;
+import org.gtreimagined.gtlib.machine.Tier;
 import org.gtreimagined.gtlib.machine.types.Machine;
 import org.gtreimagined.gtlib.tool.GTToolType;
 import org.gtreimagined.gtlib.util.Utils;
@@ -36,6 +37,11 @@ public abstract class BlockEntityExtender extends BlockEntityMachine<BlockEntity
 
     private boolean isNotExtendingBlockEntity(BlockEntity entity) {
         return !(entity instanceof BlockEntityBridge) && !(entity instanceof BlockEntityExtender);
+    }
+
+    @Override
+    public boolean canExtendTile(@NotNull Tier tier, @NotNull BlockEntity blockEntity) {
+        return false;
     }
 
     protected abstract <U> boolean canExtendCapability(Capability<U> capability);

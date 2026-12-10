@@ -5,6 +5,7 @@ import net.minecraftforge.common.util.LazyOptional;
 import org.gtreimagined.gt5r.blockentity.single.extender.BlockEntityExtender;
 import org.gtreimagined.gtlib.blockentity.BlockEntityMachine;
 import org.gtreimagined.gtlib.blockentity.IBridgeBlockEntity;
+import org.gtreimagined.gtlib.machine.Tier;
 import org.gtreimagined.gtlib.machine.types.Machine;
 import org.gtreimagined.gtlib.util.Utils;
 import net.minecraft.core.BlockPos;
@@ -27,6 +28,11 @@ public abstract class BlockEntityBridge extends BlockEntityMachine<BlockEntityBr
 
     private boolean isNotExtendingBlockEntity(BlockEntity entity) {
         return !(entity instanceof BlockEntityBridge) && !(entity instanceof BlockEntityExtender);
+    }
+
+    @Override
+    public boolean canBridgeTile(@NotNull Tier tier, @NotNull BlockEntity blockEntity) {
+        return canBridgeBlockEntity(blockEntity);
     }
 
     protected abstract boolean canBridgeBlockEntity(BlockEntity entity);
