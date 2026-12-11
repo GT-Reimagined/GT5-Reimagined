@@ -1,62 +1,53 @@
-package org.gtreimagined.gt5r.blockentity.single.bridge;
+package org.gtreimagined.gt5r.blockentity.single.bridge
 
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.util.LazyOptional;
-import org.gtreimagined.gt5r.blockentity.single.extender.BlockEntityExtender;
-import org.gtreimagined.gtlib.blockentity.BlockEntityMachine;
-import org.gtreimagined.gtlib.blockentity.IBridgeBlockEntity;
-import org.gtreimagined.gtlib.machine.Tier;
-import org.gtreimagined.gtlib.machine.types.Machine;
-import org.gtreimagined.gtlib.util.Utils;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.state.BlockState;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import net.minecraft.core.BlockPos
+import net.minecraft.core.Direction
+import net.minecraft.world.level.block.entity.BlockEntity
+import net.minecraft.world.level.block.state.BlockState
+import net.minecraftforge.common.capabilities.Capability
+import net.minecraftforge.common.util.LazyOptional
+import org.gtreimagined.gt5r.blockentity.single.extender.BlockEntityExtender
+import org.gtreimagined.gtlib.blockentity.BlockEntityMachine
+import org.gtreimagined.gtlib.blockentity.IBridgeBlockEntity
+import org.gtreimagined.gtlib.machine.Tier
+import org.gtreimagined.gtlib.machine.types.Machine
+import org.gtreimagined.gtlib.util.getOffsetFacing
 
-public abstract class BlockEntityBridge extends BlockEntityMachine<BlockEntityBridge> implements IBridgeBlockEntity {
-    public BlockEntityBridge(Machine<?> type, BlockPos pos, BlockState state) {
-        super(type, pos, state);
+abstract class BlockEntityBridge(type: Machine<*>, pos: BlockPos?, state: BlockState?) :
+    BlockEntityMachine<BlockEntityBridge>(type, pos, state), IBridgeBlockEntity {
+    override fun getBridgedBlockEntity(side: Direction): BlockEntity? {
+        val entity = getCachedBlockEntity(side)
+        return if (canBridgeBlockEntity(entity) && isNotExtendingBlockEntity(entity)) entity else null
     }
 
-    @Override
-    public BlockEntity getBridgedBlockEntity(Direction side) {
-        BlockEntity entity = getCachedBlockEntity(side);
-        return canBridgeBlockEntity(entity) && isNotExtendingBlockEntity(entity) ? entity : null;
+    private fun isNotExtendingBlockEntity(entity: BlockEntity?): Boolean {
+        return entity !is BlockEntityBridge && entity !is BlockEntityExtender
     }
 
-    private boolean isNotExtendingBlockEntity(BlockEntity entity) {
-        return !(entity instanceof BlockEntityBridge) && !(entity instanceof BlockEntityExtender);
+    override fun canBridgeBlockEntity(tier: Tier, blockEntity: BlockEntity): Boolean {
+        return canBridgeBlockEntity(blockEntity)
     }
 
-    @Override
-    public boolean canBridgeBlockEntity(@NotNull Tier tier, @NotNull BlockEntity blockEntity) {
-        return canBridgeBlockEntity(blockEntity);
-    }
+    protected abstract fun canBridgeBlockEntity(entity: BlockEntity?): Boolean
 
-    protected abstract boolean canBridgeBlockEntity(BlockEntity entity);
+    protected abstract fun <U> canBridgeCapability(capability: Capability<U>): Boolean
 
-    protected abstract <U> boolean canBridgeCapability(Capability<U> capability);
-
-    @Override
-    public @NotNull <U> LazyOptional<U> getCapability(@NotNull Capability<U> cap, @Nullable Direction side) {
-        if (side != null && canBridgeCapability(cap)) {
-            BlockEntity neighbor = getCachedBlockEntity(side.getOpposite());
+    override fun <U> getCapability(cap: Capability<U>, side: Direction?): LazyOptional<U> {
+        if (side != null && canBridgeCapability<U>(cap)) {
+            val neighbor = getCachedBlockEntity(side.opposite)
             if (isNotExtendingBlockEntity(neighbor)) {
                 if (neighbor != null) {
-                    return neighbor.getCapability(cap, side);
+                    return neighbor.getCapability<U>(cap, side)
                 }
             }
         }
-        return super.getCapability(cap, side);
+        return super.getCapability<U>(cap, side)
     }
 
-    @Override
-    public void onBlockUpdate(BlockPos neighbor) {
-        super.onBlockUpdate(neighbor);
-        Direction facing = Utils.getOffsetFacing(this.getBlockPos(), neighbor);
-        BlockPos offset = getBlockPos().relative(facing.getOpposite());
-        getLevel().neighborChanged(offset, getLevel().getBlockState(offset).getBlock(), getBlockPos());
+    override fun onBlockUpdate(neighbor: BlockPos) {
+        super.onBlockUpdate(neighbor)
+        val facing = getOffsetFacing(this.blockPos, neighbor)
+        val offset = blockPos.relative(facing!!.opposite)
+        getLevel()!!.neighborChanged(offset, getLevel()!!.getBlockState(offset).block, blockPos)
     }
 }
