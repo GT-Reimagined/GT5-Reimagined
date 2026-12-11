@@ -17,7 +17,7 @@ class BlockEntityUniversalBridge(type: Machine<*>, pos: BlockPos?, state: BlockS
     BlockEntityInventoryTankBridge(type, pos, state) {
 
     override fun canBridgeBlockEntity(entity: BlockEntity?): Boolean {
-        return super.canBridgeBlockEntity(entity) || entity is BlockEntityRedstoneWire<*>
+        return super.canBridgeBlockEntity(entity) || entity is BlockEntityRedstoneWire<*> || entity is BlockEntityCable<*>
     }
 
     override fun canBridgeBlockEntity(tier: Tier, blockEntity: BlockEntity): Boolean {
