@@ -674,13 +674,6 @@ public class MachineRecipes {
                         'F', GT5RBlocks.FLUID_PIPE_STEEL.getBlockItem(PipeSize.NORMAL),
                         'C', GT5RBlocks.SOLID_STEEL_CASING,
                         'W', WRENCH.getTag(), 'H', HAMMER.getTag()), "HP ", "FCF", " PW");
-        provider.addItemRecipe(output, "extenders", UNIVERSAL_BRIDGE.getItem(NONE),
-                of('P', GT5RBlocks.ITEM_PIPE_PLATINUM.getBlockItem(PipeSize.NORMAL),
-                        'F', GT5RBlocks.FLUID_PIPE_STAINLESS_STEEL.getBlockItem(PipeSize.NORMAL),
-                        'C', GT5RBlocks.STAINLESS_STEEL_CASING,
-                        'c', CIRCUITS_ADVANCED,
-                        'G', GT5RBlocks.CABLE_GOLD.getBlock(PipeSize.SMALL),
-                        'R', GTCoreCables.WIRE_RED_ALLOY.getBlock(PipeSize.VTINY)), "GPG", "FCF", "cPR");
         provider.addItemRecipe(output, "extenders", INVENTORY_EXTENDER.getItem(NONE),
                 of('P', GT5RBlocks.ITEM_PIPE_ELECTRUM.getBlockItem(PipeSize.NORMAL),
                         'C', GT5RBlocks.SOLID_STEEL_CASING,
@@ -694,13 +687,24 @@ public class MachineRecipes {
                         'F', GT5RBlocks.FLUID_PIPE_STEEL.getBlockItem(PipeSize.NORMAL),
                         'C', GT5RBlocks.SOLID_STEEL_CASING,
                         'W', WRENCH.getTag(), 'H', HAMMER.getTag()), "FHP", " C ", "PWF");
-        provider.addItemRecipe(output, "extenders", UNIVERSAL_EXTENDER.getItem(NONE),
-                of('P', GT5RBlocks.ITEM_PIPE_PLATINUM.getBlockItem(PipeSize.NORMAL),
-                        'F', GT5RBlocks.FLUID_PIPE_STAINLESS_STEEL.getBlockItem(PipeSize.NORMAL),
-                        'C', GT5RBlocks.STAINLESS_STEEL_CASING,
-                        'c', CIRCUITS_ADVANCED,
-                        'G', GT5RBlocks.CABLE_GOLD.getBlock(PipeSize.SMALL),
-                        'R', GTCoreCables.WIRE_RED_ALLOY.getBlock(PipeSize.VTINY)), "FGP", "cCR", "PGF");
+        Tier[] tiers = new Tier[]{HV, LUV, UHV};
+        for (Tier tier : tiers){
+            var circuit = tier == HV ? CIRCUITS_BASIC : tier == LUV ? CIRCUITS_ADVANCED : CIRCUITS_MASTER;
+            provider.addItemRecipe(output, "extenders", UNIVERSAL_BRIDGE.getItem(tier),
+                    of('P', GT5RBlocks.ITEM_PIPE_PLATINUM.getBlockItem(PipeSize.NORMAL),
+                            'F', GT5RBlocks.FLUID_PIPE_STAINLESS_STEEL.getBlockItem(PipeSize.NORMAL),
+                            'C', GT5RBlocks.STAINLESS_STEEL_CASING,
+                            'c', circuit,
+                            'G', CABLE_GETTER.apply(PipeSize.SMALL, tier, false),
+                            'R', GTCoreCables.WIRE_RED_ALLOY.getBlock(PipeSize.VTINY)), "GPG", "FCF", "cPR");
+            provider.addItemRecipe(output, "extenders", UNIVERSAL_EXTENDER.getItem(tier),
+                    of('P', GT5RBlocks.ITEM_PIPE_PLATINUM.getBlockItem(PipeSize.NORMAL),
+                            'F', GT5RBlocks.FLUID_PIPE_STAINLESS_STEEL.getBlockItem(PipeSize.NORMAL),
+                            'C', GT5RBlocks.STAINLESS_STEEL_CASING,
+                            'c', circuit,
+                            'G', CABLE_GETTER.apply(PipeSize.SMALL, tier, false),
+                            'R', GTCoreCables.WIRE_RED_ALLOY.getBlock(PipeSize.VTINY)), "FGP", "cCR", "PGF");
+        }
         provider.addItemRecipe(output, "mini_portals", MINIATURE_NETHER_PORTAL.getItem(NONE), of('O', LONG_ROD.get(Obsidian), 'S', SAW.getTag()), "OOO", "OSO", "OOO");
         provider.addItemRecipe(output, "mini_portals", MINIATURE_END_PORTAL.getItem(NONE), of('R', LONG_ROD.get(Endstone), 'G', Items.GHAST_TEAR, 'E', Items.ENDER_EYE), "ERE", "RGR", "ERE");
         if (GTAPI.isModLoaded(Ref.MOD_TWILIGHT)){
