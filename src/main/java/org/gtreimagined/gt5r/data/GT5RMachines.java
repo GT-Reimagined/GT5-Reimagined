@@ -250,7 +250,7 @@ public class GT5RMachines {
     public static BasicMachine INVENTORY_EXTENDER = new ExtenderMachine(GT5Reimagined.ID, "inventory_extender").addFlags(ITEM).removeFlags(EU).setTile(BlockEntityInventoryExtender::new);
     public static BasicMachine TANK_EXTENDER = new ExtenderMachine(GT5Reimagined.ID, "tank_extender").addFlags(FLUID).removeFlags(EU).setTile(BlockEntityTankExtender::new);
     public static BasicMachine INVENTORY_TANK_EXTENDER = new ExtenderMachine(GT5Reimagined.ID, "inventory_tank_extender").addFlags(ITEM, FLUID).removeFlags(EU).setTile(BlockEntityInventoryTankExtender::new);
-    public static BasicMachine UNIVERSAL_EXTENDER = new ExtenderMachine(GT5Reimagined.ID, "universal_extender").setTiers(HV, LUV, UHV).addFlags(ITEM, FLUID).setBaseTexture(new Texture(GT5Reimagined.ID, "block/machine/base/universal_bridge")).setTile(BlockEntityUniversalExtender::new);
+    public static BasicMachine UNIVERSAL_EXTENDER = new ExtenderMachine(GT5Reimagined.ID, "universal_extender").addFlags(ITEM, FLUID).setBaseTexture(new Texture(GT5Reimagined.ID, "block/machine/base/universal_bridge")).setTile(BlockEntityUniversalExtender::new);
 
     /**
      * Drums

@@ -18,13 +18,6 @@ class BlockEntityUniversalExtender(type: Machine<*>, pos: BlockPos?, state: Bloc
         return super.canExtendCapability(capability) || capability === TesseractCaps.ENERGY_HANDLER_CAPABILITY
     }
 
-    override fun canExtendBlockEntity(tier: Tier, blockEntity: BlockEntity): Boolean {
-        if (blockEntity is BlockEntityCable<*>){
-            return this.tier.voltage >= tier.voltage
-        }
-        return super.canExtendBlockEntity(tier, blockEntity)
-    }
-
     override fun getStrongRedstonePower(facing: Direction): Int {
         val machine = getCachedBlockEntity(facing)
         if (facing == this.getOutputFacing() && machine is BlockEntityMachine<*>) {
