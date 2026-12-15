@@ -13,7 +13,6 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
@@ -21,7 +20,6 @@ import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.fluids.capability.IFluidHandler.FluidAction;
-import org.gtreimagined.gt5r.cover.base.CoverBasicTransport;
 import org.gtreimagined.gtlib.blockentity.BlockEntityMachine;
 import org.gtreimagined.gtlib.blockentity.pipe.BlockEntityFluidPipe;
 import org.gtreimagined.gtlib.capability.ICoverHandler;
@@ -173,14 +171,14 @@ public class CoverFluidRegulator extends CoverPump {
     }
 
     @Override
-    public void deserialize(CompoundTag nbt) {
-        super.deserialize(nbt);
+    public void deserialize(CompoundTag nbt, boolean isStack) {
+        super.deserialize(nbt, isStack);
         fluidLimit = nbt.getInt("fluidLimit");
     }
 
     @Override
-    public CompoundTag serialize() {
-        CompoundTag nbt =  super.serialize();
+    public CompoundTag serialize(CompoundTag tag, boolean isStack) {
+        CompoundTag nbt =  super.serialize(tag, isStack);
         nbt.putInt("fluidLimit", fluidLimit);
         return nbt;
     }

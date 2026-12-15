@@ -109,9 +109,9 @@ public class CoverAdvancedFluidDetector extends BaseCover implements IFilterable
     }
 
     @Override
-    public CompoundTag serialize() {
-        CompoundTag nbt =  super.serialize();
-        nbt.put("filter", filter.serialize());
+    public CompoundTag serialize(CompoundTag tag, boolean isStack) {
+        CompoundTag nbt =  super.serialize(tag, isStack);
+        nbt.put("filter", filter.serialize(tag, isStack));
         nbt.putBoolean("inverted", inverted);
         return nbt;
     }
@@ -128,10 +128,10 @@ public class CoverAdvancedFluidDetector extends BaseCover implements IFilterable
     }
 
     @Override
-    public void deserialize(CompoundTag nbt) {
-        super.deserialize(nbt);
+    public void deserialize(CompoundTag nbt, boolean isStack) {
+        super.deserialize(nbt, isStack);
         if (nbt.contains("filter")) {
-            filter.deserialize(nbt.getCompound("filter"));
+            filter.deserialize(nbt.getCompound("filter"), isStack);
         }
         inverted = nbt.getBoolean("inverted");
     }

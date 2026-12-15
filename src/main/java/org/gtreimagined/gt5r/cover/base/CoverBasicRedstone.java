@@ -32,15 +32,15 @@ public class CoverBasicRedstone extends BaseCover {
     }
 
     @Override
-    public CompoundTag serialize() {
-        CompoundTag nbt =  super.serialize();
+    public CompoundTag serialize(CompoundTag tag, boolean isStack) {
+        CompoundTag nbt =  super.serialize(tag, isStack);
         nbt.putInt("redstoneMode", redstoneMode.ordinal());
         return nbt;
     }
 
     @Override
-    public void deserialize(CompoundTag nbt) {
-        super.deserialize(nbt);
+    public void deserialize(CompoundTag nbt, boolean isStack) {
+        super.deserialize(nbt, isStack);
         if (nbt.contains("redstoneMode")) {
             redstoneMode = RedstoneMode.values()[nbt.getInt("redstoneMode")];
         }

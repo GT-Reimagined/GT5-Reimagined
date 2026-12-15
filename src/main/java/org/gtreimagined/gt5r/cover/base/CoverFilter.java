@@ -27,8 +27,8 @@ public class CoverFilter extends BaseCover {
     }
 
     @Override
-    public CompoundTag serializeStack(CompoundTag tag) {
-        super.serializeStack(tag);
+    public CompoundTag serialize(CompoundTag tag, boolean isStack) {
+        super.serialize(tag, isStack);
         tag.putBoolean("blacklist", blacklist);
         tag.putBoolean("ignoreNBT", ignoreNBT);
         tag.putByte("filterMode", filterMode);
@@ -36,26 +36,8 @@ public class CoverFilter extends BaseCover {
     }
 
     @Override
-    public void deserializeStack(@Nullable CompoundTag tag) {
-        super.deserializeStack(tag);
-        if (tag == null) return;
-        blacklist = tag.getBoolean("blacklist");
-        ignoreNBT = tag.getBoolean("ignoreNBT");
-        filterMode = tag.getByte("filterMode");
-    }
-
-    @Override
-    public CompoundTag serialize() {
-        CompoundTag tag = super.serialize();
-        tag.putBoolean("blacklist", blacklist);
-        tag.putBoolean("ignoreNBT", ignoreNBT);
-        tag.putByte("filterMode", filterMode);
-        return tag;
-    }
-
-    @Override
-    public void deserialize(CompoundTag nbt) {
-        super.deserialize(nbt);
+    public void deserialize(CompoundTag nbt, boolean isStack) {
+        super.deserialize(nbt, isStack);
         this.blacklist = nbt.getBoolean("blacklist");
         this.ignoreNBT = nbt.getBoolean("ignoreNBT");
         this.filterMode = nbt.getByte("filterMode");

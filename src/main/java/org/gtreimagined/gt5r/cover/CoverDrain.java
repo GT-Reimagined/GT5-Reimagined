@@ -3,7 +3,6 @@ package org.gtreimagined.gt5r.cover;
 import org.gtreimagined.gt5r.GT5Reimagined;
 import org.gtreimagined.gtlib.blockentity.BlockEntityMachine;
 import org.gtreimagined.gtlib.blockentity.pipe.BlockEntityFluidPipe;
-import org.gtreimagined.gtlib.capability.FluidHandler;
 import org.gtreimagined.gtlib.capability.ICoverHandler;
 import org.gtreimagined.gtlib.cover.BaseCover;
 import org.gtreimagined.gtlib.cover.CoverFactory;
@@ -130,8 +129,8 @@ public class CoverDrain extends BaseCover {
     }
 
     @Override
-    public CompoundTag serialize() {
-        CompoundTag tag = super.serialize();
+    public CompoundTag serialize(CompoundTag tag, boolean isStack) {
+        super.serialize(tag, isStack);
         if (!contained.isEmpty()){
             tag.put("contained", contained.writeToNBT(new CompoundTag()));
         }
@@ -139,8 +138,8 @@ public class CoverDrain extends BaseCover {
     }
 
     @Override
-    public void deserialize(CompoundTag nbt) {
-        super.deserialize(nbt);
+    public void deserialize(CompoundTag nbt, boolean isStack) {
+        super.deserialize(nbt, isStack);
         if (nbt.contains("contained")){
             contained = FluidUtils.fromTag(nbt.getCompound("contained"));
         }

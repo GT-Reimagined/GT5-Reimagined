@@ -150,15 +150,15 @@ public class CoverShutter extends BaseCover implements ICoverRedstoneSensitive {
     }
 
     @Override
-    public CompoundTag serialize() {
-        CompoundTag nbt = super.serialize();
+    public CompoundTag serialize(CompoundTag tag, boolean isStack) {
+        CompoundTag nbt = super.serialize(tag, isStack);
         nbt.putInt("mode", mode.ordinal());
         return nbt;
     }
 
     @Override
-    public void deserialize(CompoundTag nbt) {
-        super.deserialize(nbt);
+    public void deserialize(CompoundTag nbt, boolean isStack) {
+        super.deserialize(nbt, isStack);
         mode = Mode.values()[nbt.getInt("mode")];
     }
 }

@@ -4,7 +4,6 @@ import brachy.modularui.api.IPanelHandler;
 import brachy.modularui.api.drawable.Text;
 import brachy.modularui.screen.ModularPanel;
 import brachy.modularui.value.sync.BooleanSyncValue;
-import brachy.modularui.value.sync.FluidSlotSyncHandler;
 import brachy.modularui.value.sync.IntSyncValue;
 import brachy.modularui.value.sync.PanelSyncManager;
 import brachy.modularui.widgets.CycleButtonWidget;
@@ -16,7 +15,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
@@ -30,19 +28,13 @@ import org.gtreimagined.gtlib.blockentity.BlockEntityBase;
 import org.gtreimagined.gtlib.capability.ICoverHandler;
 import org.gtreimagined.gtlib.capability.IFilterableHandler;
 import org.gtreimagined.gtlib.capability.IGuiHandler;
-import org.gtreimagined.gtlib.capability.fluid.FluidTanks;
 import org.gtreimagined.gtlib.cover.CoverFactory;
-import org.gtreimagined.gtlib.gui.SlotData;
 import org.gtreimagined.gtlib.gui.SlotType;
 import org.gtreimagined.gtlib.gui.SlotTypes;
-import org.gtreimagined.gtlib.gui.event.GuiEvents;
-import org.gtreimagined.gtlib.gui.event.IGuiEvent;
 import org.gtreimagined.gtlib.gui.slot.AbstractSlot;
 import org.gtreimagined.gtlib.machine.Tier;
 import org.gtreimagined.gtlib.machine.event.IMachineEvent;
 import org.gtreimagined.gtlib.mui.GTGuiTextures;
-import org.gtreimagined.gtlib.mui.drawable.GTDrawableStack;
-import org.gtreimagined.gtlib.mui.widgets.GTFluidSlot;
 import org.gtreimagined.gtlib.util.Utils;
 import org.jetbrains.annotations.Nullable;
 
@@ -207,17 +199,17 @@ public class CoverConveyor extends CoverBasicTransport implements IFilterableHan
     }
 
     @Override
-    public void deserialize(CompoundTag nbt) {
-        super.deserialize(nbt);
+    public void deserialize(CompoundTag nbt, boolean isStack) {
+        super.deserialize(nbt, isStack);
         if (nbt.contains("filter")) {
-            filter.deserialize(nbt.getCompound("filter"));
+            filter.deserialize(nbt.getCompound("filter"), isStack);
         }
     }
 
     @Override
-    public CompoundTag serialize() {
-        CompoundTag nbt =  super.serialize();
-        nbt.put("filter", filter.serialize());
+    public CompoundTag serialize(CompoundTag tag, boolean isStack) {
+        CompoundTag nbt =  super.serialize(tag, isStack);
+        nbt.put("filter", filter.serialize(tag, isStack));
         return nbt;
     }
 

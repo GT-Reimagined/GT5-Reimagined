@@ -23,7 +23,6 @@ import org.gtreimagined.gtlib.mui.GTMuiUtils;
 import org.gtreimagined.gtlib.util.Utils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -33,12 +32,9 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.items.IItemHandler;
-import org.gtreimagined.gt5r.cover.base.CoverBasicTransport;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.function.Predicate;
-
-import static org.gtreimagined.gt5r.cover.CoverConveyor.speeds;
 
 public class CoverItemRegulator extends CoverConveyor {
     int slotLimit = 0;
@@ -191,15 +187,15 @@ public class CoverItemRegulator extends CoverConveyor {
     }
 
     @Override
-    public CompoundTag serialize() {
-        CompoundTag nbt = super.serialize();
+    public CompoundTag serialize(CompoundTag tag, boolean isStack) {
+        CompoundTag nbt = super.serialize(tag, isStack);
         nbt.putInt("slotLimit", slotLimit);
         return nbt;
     }
 
     @Override
-    public void deserialize(CompoundTag nbt) {
-        super.deserialize(nbt);
+    public void deserialize(CompoundTag nbt, boolean isStack) {
+        super.deserialize(nbt, isStack);
         slotLimit = nbt.getInt("slotLimit");
     }
 }

@@ -2,21 +2,12 @@ package org.gtreimagined.gt5r.cover;
 
 import brachy.modularui.api.IPanelHandler;
 import brachy.modularui.api.drawable.Text;
-import brachy.modularui.drawable.ItemDrawable;
-import brachy.modularui.factory.SidedPosGuiData;
 import brachy.modularui.screen.ModularPanel;
-import brachy.modularui.screen.RichTooltip;
-import brachy.modularui.screen.UISettings;
 import brachy.modularui.value.sync.BooleanSyncValue;
-import brachy.modularui.value.sync.DynamicSyncHandler;
 import brachy.modularui.value.sync.FluidSlotSyncHandler;
 import brachy.modularui.value.sync.IntSyncValue;
 import brachy.modularui.value.sync.PanelSyncManager;
-import brachy.modularui.widget.EmptyWidget;
-import brachy.modularui.widgets.ButtonWidget;
 import brachy.modularui.widgets.CycleButtonWidget;
-import brachy.modularui.widgets.dynamic.DynamicWidget;
-import brachy.modularui.widgets.slot.ModularSlot;
 import com.google.common.collect.ImmutableMap;
 import org.gtreimagined.gtlib.capability.ICoverHandler;
 import org.gtreimagined.gtlib.capability.IFilterableHandler;
@@ -28,7 +19,6 @@ import org.gtreimagined.gtlib.gui.SlotTypes;
 import org.gtreimagined.gtlib.machine.Tier;
 import org.gtreimagined.gtlib.machine.event.IMachineEvent;
 import org.gtreimagined.gtlib.mui.GTGuiTextures;
-import org.gtreimagined.gtlib.mui.drawable.GTDrawableStack;
 import org.gtreimagined.gtlib.mui.widgets.GTFluidSlot;
 import org.gtreimagined.gtlib.util.FluidUtils;
 import org.gtreimagined.gtlib.util.Utils;
@@ -177,17 +167,17 @@ public class CoverPump extends CoverBasicTransport implements IFilterableHandler
     }
 
     @Override
-    public void deserialize(CompoundTag nbt) {
-        super.deserialize(nbt);
+    public void deserialize(CompoundTag nbt, boolean isStack) {
+        super.deserialize(nbt, isStack);
         if (nbt.contains("filter")) {
-            filter.deserialize(nbt.getCompound("filter"));
+            filter.deserialize(nbt.getCompound("filter"), isStack);
         }
     }
 
     @Override
-    public CompoundTag serialize() {
-        CompoundTag nbt =  super.serialize();
-        nbt.put("filter", filter.serialize());
+    public CompoundTag serialize(CompoundTag tag, boolean isStack) {
+        CompoundTag nbt =  super.serialize(tag, isStack);
+        nbt.put("filter", filter.serialize(tag, isStack));
         return nbt;
     }
 }

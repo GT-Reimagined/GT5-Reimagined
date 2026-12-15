@@ -146,15 +146,15 @@ public abstract class CoverBasicTransport extends CoverBasicRedstone implements 
     }
 
     @Override
-    public CompoundTag serialize() {
-        CompoundTag nbt =  super.serialize();
+    public CompoundTag serialize(CompoundTag tag, boolean isStack) {
+        CompoundTag nbt =  super.serialize(tag, isStack);
         nbt.putInt("coverMode", exportMode.ordinal());
         return nbt;
     }
 
     @Override
-    public void deserialize(CompoundTag nbt) {
-        super.deserialize(nbt);
+    public void deserialize(CompoundTag nbt, boolean isStack) {
+        super.deserialize(nbt, isStack);
         if (nbt.contains("coverMode")) {
             coverModeInt = nbt.getInt("coverMode");
             if (coverModeInt > 3) coverModeInt = 2;

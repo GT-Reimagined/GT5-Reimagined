@@ -163,14 +163,14 @@ class CoverRobotArm(source: ICoverHandler<*>, tier: Tier, side: Direction, facto
         }
     }
 
-    override fun deserialize(nbt: CompoundTag) {
-        super.deserialize(nbt)
+    override fun deserialize(nbt: CompoundTag, isStack: Boolean) {
+        super.deserialize(nbt, isStack)
         slot = nbt.getInt("slot")
     }
 
-    override fun serialize(): CompoundTag {
-        val nbt = super.serialize()
-        nbt.putInt("slot", slot)
-        return nbt
+    override fun serialize(tag: CompoundTag, isStack: Boolean): CompoundTag {
+        super.serialize(tag, isStack)
+        tag.putInt("slot", slot)
+        return tag
     }
 }

@@ -28,7 +28,6 @@ import org.gtreimagined.gtlib.capability.CoverHandler;
 import org.gtreimagined.gtlib.capability.ICoverHandler;
 import org.gtreimagined.gtlib.cover.BaseCover;
 import org.gtreimagined.gtlib.cover.CoverFactory;
-import org.gtreimagined.gtlib.gui.SlotType;
 import org.gtreimagined.gtlib.gui.SlotTypes;
 import org.gtreimagined.gtlib.gui.event.GuiEvents;
 import org.gtreimagined.gtlib.gui.event.IGuiEvent;
@@ -79,32 +78,16 @@ public class CoverItemRetriever extends BaseCover {
     }
 
     @Override
-    public CompoundTag serializeStack(CompoundTag tag) {
-        super.serializeStack(tag);
+    public CompoundTag serialize(CompoundTag tag, boolean isStack) {
+        super.serialize(tag, isStack);
         tag.putBoolean("whitelist", whitelist);
         tag.putBoolean("ignoreNBT", ignoreNBT);
         return tag;
     }
 
     @Override
-    public void deserializeStack(@Nullable CompoundTag tag) {
-        super.deserializeStack(tag);
-        if (tag == null) return;
-        whitelist = tag.getBoolean("whitelist");
-        ignoreNBT = tag.getBoolean("ignoreNBT");
-    }
-
-    @Override
-    public CompoundTag serialize() {
-        CompoundTag tag = super.serialize();
-        tag.putBoolean("whitelist", whitelist);
-        tag.putBoolean("ignoreNBT", ignoreNBT);
-        return tag;
-    }
-
-    @Override
-    public void deserialize(CompoundTag nbt) {
-        super.deserialize(nbt);
+    public void deserialize(CompoundTag nbt, boolean isStack) {
+        super.deserialize(nbt, isStack);
         this.whitelist = nbt.getBoolean("whitelist");
         this.ignoreNBT = nbt.getBoolean("ignoreNBT");
         if (this.handler.getTile().getLevel() != null && this.handler.getTile().getLevel().isClientSide() && factory.getTextures().size() == 2) {
