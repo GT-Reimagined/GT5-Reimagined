@@ -1,81 +1,166 @@
-- Decreased weight of gt6 style ore veins
-- Added config for hard circuits
-- Disabled ie ore gen
-- Added compat for bc oil in distillation tower recipes
-- Removed mortar tools
-- Added mortar block from gt6
-- Added bronze cauldron
-- Nerfed log to plank recipes for some modded planks
-- Lowered harvest level of tetrahedrite fromt tier 2 to tier 1
-- Fixed colors in wooden water bucket
-- Added red and black granite tools
-- Added recipes for glass dust and thermal's blaze-like mob dusts to mortar
-- Started work on guide book, only a couple pages right now
-- Renabled gt tools of vanilla materials
-- Nerfed durability of vanilla tools
-- Nerfed mending enchantment
-- Changed drain recipe to use wrench in middle
-- Added recipe for wrought iron to pbf
-- Fixed efficiency tooltip of steam turbines
-- Changed recipes of computercraft computers, turtles, and other computer related blocks
-- Added forestry electron tube recipes to assembler
-- Changed optional resource packs so they are actually built in instead of copying a file to the resourcepacks folder
-- Changed textures of computercraft blocks
-- Fixed large boiler being able to consume lava buckets
-- Fixed issues with solar boiler and solar panels when a pipe is placed on top
-- Made it possible to scan forestry bees, butteryflies, and saplings in the scanner. still need to add the fake recipes to jei for those though 
-- Added recipes to get honey out of forestry honey drops and honeydew in fluid press
-- Added GT Combs and GT Bees when forestry is loaded
-- Replaced zinc byproduct with gallium in sphalerite byproducts
-- Added some missing plate and foils that were causing broken recipes
-- Fixed missing recipes for vacuum tubes and resistors in assembler
-- Fixed missing recipe for smd diode
-- Fixed crafting recipe for resistors not giving enough
-- Fixed integrated logic circuit wafer trying to use jade as a lens
-- Removed the additional versions of circuits up to ev, it's just one item per tier now.
-- Hid circuit parts for easy circuit recipe when hard circuits is enabled
-- Added gallium as additional byproduct from processing bauxite
-- Added recipes to smelt purified ore and pure dusts in pbf
-- Fixed circuit recipe not using red alloy wire
-- Added glass pane to glass dust recipe in forge hammer and macerator
-- Made hammers give glass dust when breaking glass
-- Added cutter recipes for modded planks
-- Fixed steam macerator not showing any recipes when clicking the progress bar
-- Removed uu matter and uu amplifier
-- Fixed drums not saving fluid when picked up
-- Removed dumb ingot alloying recipes by forestry, railcraft, and thermal
-- Fixed signalum, lumium, and enderium missing rods
-- Added sticky resin to slimeball tag
-- Added sticky resin to slimeball conversion recipe for recipes that don't use the tag
-- Made fiery blood, fiery tears, and molten adamantium, ironwood, knightmetal, fiery steel, enderium, and manasteel magical fluids
-- Removed ie hammering recipes for plates
-- Removed ie rod recipes
-- Nerfed coke oven speed
-- Made galena tier 2 instead of tier 3
-- Made malachite output co2 instead of carbon and oxygen separately
-- Added option to force roaster for sulfides
-- Added aluminium items to aluminum tags, added cupronickel items to constantan tags
-- Removed ie block recipes - added them to stone cutter instead
-- Added GT tools for Manasteel, Terrasteel, Elementium, and Gaia Spirit
-- Made netherite, tungsten, tungstensteel, tungsten carbide, and adamantium  pipes and drums magic proof
-- Buffed small diamond, small redstone, small sulfur, and other small gem small ore rates
-- Added teslatite small ore gen
-- Added chad
-- Removed vanilla's 3 sugarcane to paper recipe - mortor your sugarcane instead
-- Hopefully improved processing times for lead, tin, copper, and bronze in cutter and such
-- Added hoppers and drums for botania materials
-- Added desh and tritanium alloy hoppers
-- Changed manasteel recipe to use steel instead of iron
-- Replaced gt honey with forestry honey when forestry is loaded
-- Added recipes for circuit assemblers
-- Added missing hard circuit recipes for data sticks and data orbs
-- Added centrifuging recipes for forestry combs
-- Fixed lava boiler displaying lava level as always full
-- Fixed lava boiler not displaying as active when active
-- Added recipe for botania mana gun using powder barrel
-- Added steel dust to steel ingot recipe to pbf
-- fixed park slots in bronze machines not being actual park slots
+- added efrine
+- changed melt temp of manasteel
+- changed byproducts of netherquartz to efrine
+- made all circuit parts use only fine wires in hand crafting recipes
+- fixed duplicate slots
+- added recipe to combine hydrogen sulfide and sulfur dioxide into sulfur and water
+- fixed nether quartz ore not dropping raw quartz
+- removed glass tube recipes that were using regular wire
+- made energy hatch accept 2 amps
+- fixed crash without forestry
+- added mana regeneration behaviour, may not fully replicate how botania does it yet though
+- added monazite to helium recipe to dehydrator
+- made botania livingrock recipe able to convert gt stones to livingrock
+- made PetalApothecary able to be filled with water using GT pipes
+- made chromite give chromium as its thermal centrifuge byproduct
+- fixed basalt veins spawning manganese instead of pyrolusite
+- fixed wafer recipes being hv in hard circuit recipes
+- remapped native manganese ore to pyrolusite ore
+- fixed fermented biomass recipe in pyrolyse oven
+- reverted cadmium batteries back to 1 amp
+- fixed autoclave missing an input slot
+- fixed ie brass and rose gold alloy recipes
+- added recipes for gt sterling silver, bismuth bronze, and black bronze to ie alloy kiln and arc furnace
+- removed ie crusher recipes for sandstone and red sandstone
+- added recipe to ie bottler to turn molten plastic into empty shells
+- disabled ie duroplastic and switched ie items to use gt plastic instead
+- added recipes for ie wires to wiremill
+- switched ie wire recipes to bender
+- changed how steel is made in the ie blast furnaces
+- added custom version of the ie sandstone crushing recipe to just give sand
+- made ethylene recipe able to accept forge tag for ethanol
+- fixed boiler tooltips
+- added recipes to convert railcraft abyssal stone and quarried stone to basalt and marble and back
+- fixed iron block to wrought iron block recipe in ie blast furnace
+- added second panel to pump cover
+- improved ore byproducts gui
+- added enderio alloy recipes to alloy smelter
+- fixed boiler resetting progress when disabled and therefore duping steam
+- fixed recipe duplication errors
+- removed mekanism steel smelting recipe
+- added ender eye and ender pearl lens
+- made silicon wafer cutting recipe mv
+- added silicon chip recipe, made tiny silicon plate recipe basic settings only
+- did a little work on the gt5r guidebook, still largely incomplete
+- removed most of the turbine rotors
+- changed lang of hematite dust
+- made native iron macerate into hematite when no_native_iron config is true
+- removed jade as lens material from integrated logic circuit recipe
+- added durability tooltip to turbine rotors
+- added lepidolite vein as collision between limestone and quartzite
+- added blue alloy and red alloy items, added blue alloy cables
+- added vein spawning teslatite, redstone, and hematite
+- removed some bluepower alloy recipes
+- changed tooltips on solar and solid fuel boilers
+- made teslatite macerate to 10 like redstone
+- made bluepower teslatite ore drop raw teslatite
+- added byproducts to teslatite
+- made diode recipe use silicon chip instead of whole wafers
+- made transformer recipe use a loop, and made lv and mv transformer recipes able to use annealed copper
+- added third fluid slot to crystallization chamber
+- added fluid to phosphorus
+- added another item input slot to crystallization chamber
+- made regular silicon wafer recipe use a selector tag
+- removed old glowstone and naquadah doped wafers and boules replaced them with phosphorus and indium versions
+- made recipes for doped wafers only get added in harder settings
+- added config for getting sulfuric outputs from oil distillation
+- remapped phosphor to phosphorus
+- added recipe for nickel zinc ferrite
+- added recycling recipes for molds and shapes
+- added gt fertilizer as a valid forestry fertilizer for forestry farms
+- fixed voltages of circuit recipes
+- added laser cutter
+- moved fluid slot up in smelter gui
+- removed NickelZincFerrite tools
+- added gt rubber to forestry multifarm
+- added recipe to make molten glass from sand and glass blocks
+- added recipes for forestry impregnated, sturdy, and hardened casings
+- fixed potential null issues with tool builers
+- fixed cloth config not being loaded when rei is loaded
+- changed ore processing tree in jei to include all the appropriate processes
+- fixed crushed hematite hammering into impure iron dust
+- made sifter output 2 flawed and 5 chipped instead of one of each when the chance for each is successful
+- added recipes to make any color of asphalt by mixing dye and bitumen and stone dust
+- added recipes to recycle drums
+- fixed bauxite processing in easy aluminium settings
+- removed ie aluminium crushing and smelting
+- fixed vitriol electrolyzing recipes not existing when hard aluminium processing config is disabled
+- made some large tanks magic proof
+- added hard settings config, makes it easier to enable all the individual hard settings
+- made sapling compression recipe ignore nbt
+- made recycling recipes ignore nbt
+- made tungsten drums and tanks acid proof, made adamantium  tanks acid proof
+- made gaia material use rainbow material tag
+- added hard carbon recipes
+- added soapstone as a collision vein
+- moved diamond from coal chunk recipe to implosion compressor
+- added alumina as ore in rutile vein when hard aluminium is off
+- changed rubber log processing
+- added recipe to turn wood pulp into carbon using sulfuric acid
+- added rubber wood pulp
+- fixed red alloy recipe mass
+- removed ie ore hammering recipes
+- made methanol recipe require alumina as a catalyst
+- removed regular iron to steel recipe in ebf
+- fixed input redstone covers not updating on placement
+- removed secondary silicone rubber recipe
+- changed data storage circuit recipe in basic settings
+- started work on proper epoxy resin recipe changes
+- moved remaining nessecary recipes for epoxy resin to only require hard circuits or hard carbon config
+- removed ae silicon to gt silicon ingot recipe
+- added cutter recipes for twilight planks
+- fixed eu/tick of pipe recipes in extruder
+- removed silicon ingots, nuggets, chunks, and blocks
+- fixed silicon wafer cutting recipe in basic settings being too high of a tier
+- added recipes to macerate hollow logs from twilight forest
+- added recipes to recycle gt chests, gt hoppers, and gt workbenches
+- fixed workbench recycling recipes
+- started work on graphite oxide
+- fixed current graphene recipe for now
+- fixed logic in item regulator deleting items
+- improved guis of pump, conveyor, item regulator, fluid regulator, and robot-  arm
+- fixed impure and pure dust centrifuging recipes not having matching durations
+- fixed tooltips for cryo and regular distillation towers
+- moved sheldonite to roaster
+- Added stone, granite, flint tool entries
+- added titanium, tungsten, and tungstensteel armors
+- added bathing pot block, still wip
+- added recipe to turn stone dust into stone in the extruder
+- added desulfurizer multiblock
+- added stainless steel pipe casing
+- fixed robot arm not respecting filter inside
+- fixed extender issues
+- changed recipe for universal extender and bridge
+- made universal bridge have multiple tiers
+- fixed universal bridge not bridging cables
+- added second inventories to workbenches, accessed through the front or back
+- made park and export slots not shiftable into
+- made workbench gui not open from side or bottom
+- made mortar cause damage when player is starving
+- made mortar damage type bypass armor
+- made park slot unable to be input to or extracted from externally
+- redstone wires now have proper emmissive rendering
+- fixed jade tooltip on redstone wires
+- added gas Proof property to drums in prep for wooden drum I plan to add
+- added magic proof property to large tanks
+- added tooltips to large tanks
+- made drum tooltips for liquid proof attributes use gold formatting
+- fixed selector tag pipe model
+- fixed rubber sapling not being in the minecraft:saplings tag
+- fixed workbench not filling existing stacks first when shifting items to storage or player inventory with buttons
+- made workbench button also insert into the tool slots
+- fixed pipe recipes not filtering out rubber and plastic pipes
+- added twilight forest compat to wood overrides
+- fixed slab recipes
+- fixed cobwebs not  counting as effective block for multitool scissors
+- fixed leaves and shroomlight not counting as effective blocks for chainsaw
+- added treated planks
+- added treated wood pipes
+- made item storage textures match modern plank textures better
+- added treated wood barrels
+- fixed color of regular wood item storages
+- added treated wood bookshelf
+- fixed rubber bookshelf texture
+- fixed netherized diamond armor values
 
-### **Note: some of the compat changes I added may not have config options yet, but I plan to add options eventually, they're just not a priority.**
-
-Full changelog: [0.5.1...0.5.2](https://github.com/GT-Reimagined/GT5-Reimagined/compare/0.5.1...0.5.2)
+Full changelog: [0.5.2...0.5.3](https://github.com/GT-Reimagined/GT5-Reimagined/compare/0.5.2...0.5.3)
