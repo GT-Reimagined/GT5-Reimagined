@@ -22,7 +22,7 @@ class BlockBathingPot(type: Machine<*>, tier: Tier): BlockMachine(type, tier,
     Properties.of().strength(1.0f).sound(SoundType.WOOD)
 ) {
     override fun onItemModelBuild(item: ItemLike, prov: GTItemModelProvider) {
-        prov.blockItem(this)
+        prov.withParent("bathing_pot", prov.modLoc("block/bathing_pot_base"))
     }
 
     override fun onBlockModelBuild(block: Block, prov: GTBlockStateProvider) {
