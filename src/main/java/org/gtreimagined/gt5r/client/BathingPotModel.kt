@@ -13,16 +13,18 @@ import net.minecraftforge.client.model.geometry.IGeometryBakingContext
 import org.gtreimagined.gtlib.client.IGTModel
 import java.util.function.Function
 
-class BathingPotModel(val baseModel: UnbakedModel, val insideModel: UnbakedModel): IGTModel<BathingPotModel> {
+class BathingPotModel(val baseModel: UnbakedModel, val insideModel: UnbakedModel, val fluidModel: UnbakedModel): IGTModel<BathingPotModel> {
     override fun bakeModel(configuration: IGeometryBakingContext, bakery: ModelBaker, getter: Function<Material, TextureAtlasSprite>, transform: ModelState, overrides: ItemOverrides, loc: ResourceLocation): BakedModel {
         val bakedBaseModel = baseModel.bake(bakery, getter, transform, loc)
         val bakedInsideModel = insideModel.bake(bakery, getter, transform, loc)
-        if (bakedBaseModel == null || bakedInsideModel == null) error("BathingPotModelBaking failed")
-        return BathingPotBakedModel(bakedBaseModel.particleIcon, bakedBaseModel, bakedInsideModel)
+        val bakedFluidModel = fluidModel.bake(bakery, getter, transform, loc)
+        if (bakedBaseModel == null || bakedInsideModel == null || bakedFluidModel == null) error("BathingPotModelBaking failed")
+        return BathingPotBakedModel(bakedBaseModel.particleIcon, bakedBaseModel, bakedInsideModel, bakedFluidModel)
     }
 
     override fun resolveParents(modelGetter: Function<ResourceLocation, UnbakedModel>, context: IGeometryBakingContext) {
         baseModel.resolveParents(modelGetter)
         insideModel.resolveParents(modelGetter)
+        fluidModel.resolveParents(modelGetter)
     }
 }

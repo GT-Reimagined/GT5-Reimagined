@@ -13,7 +13,7 @@ import org.gtreimagined.gt5r.blockentity.single.BlockEntityBathingPot
 import org.gtreimagined.gtlib.client.ModelUtils
 import org.gtreimagined.gtlib.client.baked.GTBakedModel
 
-class BathingPotBakedModel(p: TextureAtlasSprite, val baseModel: BakedModel, val insideModel: BakedModel): GTBakedModel<BathingPotBakedModel>(p) {
+class BathingPotBakedModel(p: TextureAtlasSprite, val baseModel: BakedModel, val insideModel: BakedModel, val fluidModel: BakedModel): GTBakedModel<BathingPotBakedModel>(p) {
     override fun getBlockQuads(state: BlockState?, side: Direction?, rand: RandomSource, level: BlockAndTintGetter, pos: BlockPos): List<BakedQuad> {
         val list = mutableListOf<BakedQuad>()
         list.addAll(ModelUtils.getQuadsFromBaked(baseModel, state, side, rand, level, pos))
@@ -22,6 +22,11 @@ class BathingPotBakedModel(p: TextureAtlasSprite, val baseModel: BakedModel, val
             be.itemHandler.ifPresent {
                 if (!it.inputHandler.isEmpty || !it.outputHandler.isEmpty) {
                     list.addAll(ModelUtils.getQuadsFromBaked(insideModel, state, side, rand, level, pos))
+                }
+            }
+            be.fluidHandler.ifPresent {
+                if (!it.isEmpty){
+                    list.addAll(ModelUtils.getQuadsFromBaked(fluidModel, state, side, rand, level, pos))
                 }
             }
         }

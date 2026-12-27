@@ -13,7 +13,9 @@ object BathingPotModelLoader: GTModelLoader<BathingPotModel>(GT5RModelManager.LO
         val base: UnbakedModel = context.deserialize<BlockModel>(baseJson, BlockModel::class.java)
         val insideJson = json.getAsJsonObject("inside")
         val inside: UnbakedModel = context.deserialize<BlockModel>(insideJson, BlockModel::class.java)
-        return BathingPotModel(base, inside)
+        val fluidJson = json.getAsJsonObject("fluid")
+        val fluid: UnbakedModel = context.deserialize<BlockModel>(fluidJson, BlockModel::class.java)
+        return BathingPotModel(base, inside, fluid)
     }
 
     fun init() {}
