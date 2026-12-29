@@ -1,5 +1,6 @@
 package org.gtreimagined.gt5r.client
 
+import net.ccbluex.fastutil.invoke
 import net.minecraft.client.Minecraft
 import net.minecraft.client.renderer.block.model.BakedQuad
 import net.minecraft.client.renderer.block.model.ItemOverrides
@@ -36,11 +37,8 @@ class BathingPotBakedModel(p: TextureAtlasSprite, val baseModel: BakedModel, val
                     var quads = ModelUtils.getQuadsFromBaked(fluidModel, state, side, rand, level, pos)
                     val fluid = inputTanks.getFluidInTank(0).fluid
                     if(inputTanks.getTank(0).isEmpty) return@ifPresent
-                    quads = VertexTransformer.processMany(
-                        quads,
-                        FluidUtils.getFluidColor(fluid),
-                        Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
-                            .apply(FluidUtils.getStillTexture(fluid))
+                    quads = VertexTransformer.processMany(quads, FluidUtils.getFluidColor(fluid),
+                        Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).invoke(FluidUtils.getStillTexture(fluid))
                     )
                     val hot = FluidUtils.getFluidTemperature(fluid) >= FluidUtils.getFluidTemperature(Fluids.LAVA)
                     for (bakedQuad in quads) {
